@@ -2392,7 +2392,7 @@
 
         <div class="cute-badge">💌 Step 1 of 5 💌</div>
 
-        <h2 class="step-title">Anong klaseng date ang gusto mo? 💕</h2>
+        <h2 class="step-title">What kind of date you want? 💕</h2>
 
         <p class="step-sub">Pick one lang po ✨</p>
 
@@ -2466,9 +2466,9 @@
 
         <div class="cute-badge">✨ Step 3 of 5 ✨</div>
 
-        <h2 class="step-title">Anong vibe / outfit natin? ✨</h2>
+        <h2 class="step-title">What vibe / outfit natin? ✨</h2>
 
-        <p class="step-sub">Para terno tayo at extra cute 💕</p>
+        <p class="step-sub">It's up to you sweetheart 💕</p>
 
         <div class="chip-wrap" id="vibeChips">
 
@@ -2490,9 +2490,9 @@
 
         <div class="cute-badge">🍓 Step 4 of 5 🍓</div>
 
-        <h2 class="step-title">Anong food / drinks cravings mo? 🍓</h2>
+        <h2 class="step-title">What food / drinks cravings mo? 🍓</h2>
 
-        <p class="step-sub">Pwede ka pumili ng isa or marami! 😋</p>
+        <p class="step-sub">You can choose more than 1 😋</p>
 
         <div class="chip-wrap" id="cravingChips">
 
@@ -2528,11 +2528,11 @@
 
         <div class="cute-badge">💌 Step 5 of 5 💌</div>
 
-        <h2 class="step-title">Any sweet request or message for me? 💌</h2>
+        <h2 class="step-title">Anything you wanna say? 💌</h2>
 
-        <p class="step-sub">Optional lang, kahit ano gusto mo sabihin 🥺</p>
+        <p class="step-sub">it's optional but you can say anything you want here before our date start🥺</p>
 
-        <textarea id="noteInput" class="cute-textarea" maxlength="240" placeholder="Example: Gusto ko ng flowers, photobooth, or mahigpit na hug... 💕"></textarea>
+        <textarea id="noteInput" class="cute-textarea" maxlength="240" placeholder=""></textarea>
 
       </div>
 
@@ -2624,9 +2624,9 @@
 
         <div class="keepsake-promise">
 
-          100% Love, Sweet Moments &amp; Unforgettable Memories 🌷<br>
+         Can’t wait to make this day real with you, mahal🌷<br>
 
-          Can’t wait to make this day real with you, mahal.
+          
 
         </div>
 
@@ -2665,6 +2665,8 @@
       <h2 class="celebrate-title">Sweet Moments Co. — Official Date Confirmed ☺️</h2>
 
       <p class="celebrate-sub">Everything is saved in our hearts, Cristy Jane.<br>See you on our date 💕✨</p>
+      <br><br>
+      <p class="celebrate-sub">  - Danter </p>
 
       <button type="button" class="btn btn-enter" id="doneCloseBtn">Done</button>
 
@@ -3210,7 +3212,7 @@
 
     noBtn.setAttribute("aria-disabled", "true");
 
-    hintPill.textContent = "Sobrang liit at naka-lock na yung No... Yes na lang po 🥰💖";
+    hintPill.textContent = "";
 
   }
 
@@ -3306,7 +3308,7 @@
 
     shrinkClickCount = 0;
 
-    hintPill.textContent = "Okay balik na sya... pag pinindot mo pa liliit na yan 🥹";
+    hintPill.textContent = "";
 
     setTimeout(() => noBtn.classList.remove("returning"), 360);
 
@@ -3344,7 +3346,7 @@
 
       moveNoToRandomSafePosition();
 
-      hintPill.textContent = dodgeCount < 3 ? `Bleee ang bilis! (${dodgeCount}/3) 😜` : "Last dodge na... 😆";
+      hintPill.textContent = dodgeCount < 3 ? `! (${dodgeCount}/3) ` : "";
 
       if (dodgeCount === 3) {
 
@@ -3450,7 +3452,7 @@
 
         noBtn.textContent = "please please";
 
-        hintPill.textContent = "Pretty please with sprinkles ✨";
+        hintPill.textContent = "SIGE NA PO🥺";
 
       } else if (textStep === 4) {
 
@@ -3486,7 +3488,7 @@
 
         noBtn.style.opacity = "0.88";
 
-        hintPill.textContent = "Hala lumiit na yung No! (1/3) 🥺";
+        hintPill.textContent = "! (1/3) ";
 
       } else if (shrinkClickCount === 2) {
 
@@ -3494,7 +3496,7 @@
 
         noBtn.style.opacity = "0.72";
 
-        hintPill.textContent = "Konti na lang magiging micro na! (2/3) 💕";
+        hintPill.textContent = "! (2/3) ";
 
       } else {
 
