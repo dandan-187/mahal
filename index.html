@@ -134,13 +134,14 @@
     inset: 0;
     background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,214,232,0.92) 60%, rgba(255,172,199,0.88) 100%);
     opacity: 0;
-    pointer-events: none;
+    pointer-events: none !important;
     z-index: 90;
     transition: opacity 0.35s ease;
   }
 
   #flashOverlay.active {
     opacity: 1;
+    pointer-events: none !important;
   }
 
   /* SCREENS */
@@ -162,11 +163,14 @@
     opacity: 1;
     pointer-events: auto;
     transform: scale(1) translateY(0);
+    z-index: 10;
   }
 
   /* Glossy Glassmorphic Card */
   .card {
     position: relative;
+    z-index: 12;
+    pointer-events: auto;
     width: min(92vw, 410px);
     padding: 38px 26px 34px;
     border-radius: 32px;
@@ -316,6 +320,9 @@
       0 0 22px rgba(255, 133, 179, 0.55),
       inset 0 2px 6px rgba(255, 255, 255, 0.55);
     animation: glowPulse 2.2s ease-in-out infinite alternate;
+    z-index: 20;
+    pointer-events: auto;
+    touch-action: manipulation;
   }
 
   @keyframes glowPulse {
@@ -1068,9 +1075,12 @@
   .burst-layer {
     position: fixed;
     inset: 0;
-    pointer-events: none;
+    pointer-events: none !important;
     overflow: hidden;
     z-index: 80;
+  }
+  .burst-layer * {
+    pointer-events: none !important;
   }
 
   .burst-piece {
@@ -1263,6 +1273,11 @@
         <div class="receipt-header">
           <div class="receipt-meta">♡ SWEET MOMENTS CO. ♡</div>
           <h2>OFFICIAL DATE RECEIPT</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SCREEN 5: Romantic Date Keepsake Result Card -->
   <section class="screen" id="screen5" aria-label="Our Date Keepsake">
     <div class="keepsake-wrapper">
@@ -1466,7 +1481,15 @@
   }
 
   // --- SCREEN 1 -> SCREEN 2 ---
-  enterBtn.addEventListener("click", () => {
+  let hasEnteredGate = false;
+
+  function handleEnterGate(e) {
+    if (e && e.cancelable && e.type === "pointerup") {
+      e.preventDefault();
+    }
+    if (hasEnteredGate) return;
+    hasEnteredGate = true;
+
     tryFullscreen();
     flashOverlay.classList.add("active");
     spawnHeartBurst(16);
@@ -1474,11 +1497,20 @@
     setTimeout(() => {
       screen1.classList.remove("active");
       screen2.classList.add("active");
-    }, 260);
+    }, 120);
 
     setTimeout(() => {
       flashOverlay.classList.remove("active");
     }, 440);
+  }
+
+  enterBtn.addEventListener("click", handleEnterGate);
+  enterBtn.addEventListener("pointerup", handleEnterGate, { passive: false });
+  enterBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleEnterGate(e);
+    }
   });
 
   // --- "NO" BUTTON EXACT STATE MACHINE ---
@@ -2177,6 +2209,7 @@
   document.getElementById("replayBtn").addEventListener("click", () => {
     if (plannerTimer) clearTimeout(plannerTimer);
     if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
+    hasEnteredGate = false;
 
     // Reset No button state machine
     noPhase = "text";
