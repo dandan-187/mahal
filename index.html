@@ -455,6 +455,446 @@
     animation: heartBeat 1.5s ease-in-out infinite;
   }
 
+  .celebrate-next-hint {
+    margin-top: 16px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c94575;
+    opacity: 0.85;
+    animation: pulseHint 1.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseHint {
+    from { opacity: 0.45; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(-2px); }
+  }
+
+  /* Screen 4: Date Planner Questionnaire */
+  .planner-card {
+    width: min(94vw, 430px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 26px 20px 24px;
+    animation: none;
+    scrollbar-width: none;
+  }
+
+  .planner-card::-webkit-scrollbar {
+    display: none;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 172, 199, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    transition: width 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .progress-dot.active {
+    width: 28px;
+    background: linear-gradient(90deg, #ff7aa8, #ff4785);
+    box-shadow: 0 0 12px rgba(255, 77, 136, 0.6);
+  }
+
+  .progress-dot.done {
+    background: #ff8fb3;
+  }
+
+  .step-pane {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+  }
+
+  .step-pane.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: stepSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes stepSlideIn {
+    from { opacity: 0; transform: translateX(18px) scale(0.98); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  .step-title {
+    font-size: clamp(22px, 6.2vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--rose-deep);
+    margin-bottom: 6px;
+  }
+
+  .step-sub {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #b04b72;
+    margin-bottom: 16px;
+  }
+
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+  }
+
+  .option-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 72px;
+    padding: 12px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 2px solid rgba(255, 191, 214, 0.9);
+    color: var(--berry);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(235, 94, 145, 0.12);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .option-card.full-span {
+    grid-column: 1 / -1;
+    min-height: 58px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .option-card .opt-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .option-card:active {
+    transform: scale(0.95);
+  }
+
+  .option-card.selected {
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4d88 100%);
+    border-color: #ffffff;
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(255, 77, 136, 0.42), 0 0 14px rgba(255, 145, 185, 0.55);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .chip-btn {
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 2px solid #ffbfd6;
+    color: var(--berry);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(235, 94, 145, 0.12);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .chip-btn:active { transform: scale(0.95); }
+
+  .chip-btn.selected {
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4d88 100%);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(255, 77, 136, 0.4);
+  }
+
+  /* Date Picker Inputs */
+  .picker-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .picker-field label {
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    letter-spacing: 0.5px;
+    margin: 0 0 5px 6px;
+    text-transform: uppercase;
+  }
+
+  .cute-select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 2px solid #ffbfd6;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--berry);
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    box-shadow: 0 6px 14px rgba(235, 94, 145, 0.12);
+  }
+
+  .cute-select:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 0 3px rgba(255, 117, 159, 0.28);
+  }
+
+  .cute-textarea {
+    width: 100%;
+    min-height: 108px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    border: 2px solid #ffbfd6;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--berry);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    box-shadow: inset 0 2px 8px rgba(255, 172, 199, 0.18);
+  }
+
+  .cute-textarea:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 0 3px rgba(255, 117, 159, 0.25);
+  }
+
+  .planner-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn-soft {
+    height: 46px;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--rose-deep);
+    background: rgba(255, 255, 255, 0.84);
+    border: 2px solid #ffb3ce;
+    box-shadow: 0 6px 14px rgba(217, 79, 128, 0.15);
+  }
+
+  .btn-next {
+    flex: 1;
+    height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #e0316d 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 10px 22px rgba(255, 71, 133, 0.4);
+  }
+
+  .btn-next:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Screen 5: Cute Thermal Love Receipt */
+  .receipt-wrapper {
+    width: min(92vw, 390px);
+    max-height: 92dvh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 12px 4px 18px;
+  }
+
+  .receipt-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .love-receipt {
+    position: relative;
+    background: linear-gradient(180deg, #fffdfd 0%, #fff6fa 52%, #fffdfd 100%);
+    color: #6b1d3b;
+    padding: 26px 22px 24px;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(201, 59, 107, 0.28);
+    text-align: left;
+    animation: receiptPrint 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes receiptPrint {
+    from { opacity: 0; transform: translateY(-26px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Scalloped / Zigzag thermal edges */
+  .love-receipt::before,
+  .love-receipt::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-size: 16px 12px;
+    background-repeat: repeat-x;
+  }
+
+  .love-receipt::before {
+    top: -11px;
+    background-image: linear-gradient(135deg, transparent 50%, #fffdfd 50%), linear-gradient(225deg, transparent 50%, #fffdfd 50%);
+  }
+
+  .love-receipt::after {
+    bottom: -11px;
+    background-image: linear-gradient(45deg, transparent 50%, #fffdfd 50%), linear-gradient(315deg, transparent 50%, #fffdfd 50%);
+  }
+
+  .receipt-header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
+  }
+
+  .receipt-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--rose-deep);
+    margin: 4px 0;
+  }
+
+  .receipt-meta {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b05678;
+    letter-spacing: 0.4px;
+  }
+
+  .receipt-stamp {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border: 2px solid #ff5c96;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e63975;
+    transform: rotate(-3deg);
+    background: rgba(255, 224, 236, 0.45);
+  }
+
+  .receipt-rows {
+    padding: 14px 0;
+    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .receipt-label {
+    font-weight: 700;
+    color: #b54f74;
+    white-space: nowrap;
+  }
+
+  .receipt-value {
+    font-weight: 700;
+    color: #6b1d3b;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .receipt-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
+  }
+
+  .receipt-barcode {
+    margin: 14px auto 6px;
+    width: 78%;
+    height: 36px;
+    background: repeating-linear-gradient(
+      90deg,
+      #8a1f47 0 2px,
+      transparent 2px 5px,
+      #c93b6b 5px 8px,
+      transparent 8px 10px,
+      #8a1f47 10px 11px,
+      transparent 11px 15px,
+      #e05888 15px 18px,
+      transparent 18px 21px
+    );
+    border-radius: 3px;
+    opacity: 0.82;
+  }
+
+  .receipt-footer-note {
+    text-align: center;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b04b72;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .receipt-actions .btn {
+    flex: 1;
+    height: 44px;
+    font-size: 13px;
+  }
+
   /* Confetti & Burst Particles */
   .burst-layer {
     position: fixed;
@@ -551,6 +991,156 @@
       <h2 class="celebrate-title">Yay!! Date na tayo, Cristy Jane! 🥰💖</h2>
       <p class="celebrate-sub">Thank you for saying yes!<br>Can’t wait to spend time with you 💕✨</p>
       <div class="celebrate-hearts" aria-hidden="true">💗 💞 💓</div>
+      <p class="celebrate-next-hint">Preparing your cute date planner... ✨</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: Interactive Date Planner Questionnaire -->
+  <section class="screen" id="screen4" aria-label="Date Planner">
+    <div class="card planner-card">
+      <div class="progress-dots" id="progressDots" aria-label="Progress">
+        <span class="progress-dot active"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+
+      <!-- Question 1: Date Type -->
+      <div class="step-pane active" data-step="0">
+        <div class="cute-badge">💌 Step 1 of 5 💌</div>
+        <h2 class="step-title">Anong klaseng date ang gusto mo? 💕</h2>
+        <p class="step-sub">Pick one lang po ✨</p>
+        <div class="option-grid" id="dateTypeGrid">
+          <button type="button" class="option-card" data-value="Coffee Date ☕"><span class="opt-icon">☕</span><span>Coffee Date</span></button>
+          <button type="button" class="option-card" data-value="Unwind / Chill Date 🌅"><span class="opt-icon">🌅</span><span>Unwind / Chill Date</span></button>
+          <button type="button" class="option-card" data-value="Dinner Date 🍝"><span class="opt-icon">🍝</span><span>Dinner Date</span></button>
+          <button type="button" class="option-card" data-value="Arcade / Fun Date 🎮"><span class="opt-icon">🎮</span><span>Arcade / Fun Date</span></button>
+          <button type="button" class="option-card" data-value="Movie Night 🎬"><span class="opt-icon">🎬</span><span>Movie Night</span></button>
+          <button type="button" class="option-card" data-value="Picnic / Park Date 🧺"><span class="opt-icon">🧺</span><span>Picnic / Park Date</span></button>
+          <button type="button" class="option-card full-span" data-value="Street Food / Foodtrip 🍢"><span class="opt-icon">🍢</span><span>Street Food / Foodtrip</span></button>
+        </div>
+      </div>
+
+      <!-- Question 2: Date & Time -->
+      <div class="step-pane" data-step="1">
+        <div class="cute-badge">📅 Step 2 of 5 📅</div>
+        <h2 class="step-title">Kailan tayo magde-date? 📅</h2>
+        <p class="step-sub">Pili ka ng month, day, at time of day 💖</p>
+        <div class="picker-grid">
+          <div class="picker-field">
+            <label for="monthSelect">Month</label>
+            <select id="monthSelect" class="cute-select"></select>
+          </div>
+          <div class="picker-field">
+            <label for="daySelect">Day</label>
+            <select id="daySelect" class="cute-select"></select>
+          </div>
+        </div>
+        <div class="chip-wrap" id="timeChips">
+          <button type="button" class="chip-btn" data-value="Morning 🌤️">Morning 🌤️</button>
+          <button type="button" class="chip-btn" data-value="Afternoon ☀️">Afternoon ☀️</button>
+          <button type="button" class="chip-btn selected" data-value="Sunset 🌇">Sunset 🌇</button>
+          <button type="button" class="chip-btn" data-value="Evening 🌙">Evening 🌙</button>
+        </div>
+      </div>
+
+      <!-- Question 3: Vibe / Outfit -->
+      <div class="step-pane" data-step="2">
+        <div class="cute-badge">✨ Step 3 of 5 ✨</div>
+        <h2 class="step-title">Anong vibe / outfit natin? ✨</h2>
+        <p class="step-sub">Para terno tayo at extra cute 💕</p>
+        <div class="chip-wrap" id="vibeChips">
+          <button type="button" class="chip-btn" data-value="Matching Outfits 👯">Matching Outfits 👯</button>
+          <button type="button" class="chip-btn" data-value="Cozy & Comfy 🧸">Cozy &amp; Comfy 🧸</button>
+          <button type="button" class="chip-btn" data-value="Dressed Up / Aesthetic 🎀">Dressed Up / Aesthetic 🎀</button>
+          <button type="button" class="chip-btn" data-value="Casual & Chill 😎">Casual &amp; Chill 😎</button>
+        </div>
+      </div>
+
+      <!-- Question 4: Food / Drinks Cravings -->
+      <div class="step-pane" data-step="3">
+        <div class="cute-badge">🍓 Step 4 of 5 🍓</div>
+        <h2 class="step-title">Anong food / drinks cravings mo? 🍓</h2>
+        <p class="step-sub">Pwede ka pumili ng isa or marami! 😋</p>
+        <div class="chip-wrap" id="cravingChips">
+          <button type="button" class="chip-btn" data-value="Milk Tea / Iced Coffee 🧋">Milk Tea / Iced Coffee 🧋</button>
+          <button type="button" class="chip-btn" data-value="Samgyupsal / Grill 🥩">Samgyupsal / Grill 🥩</button>
+          <button type="button" class="chip-btn" data-value="Pasta / Pizza 🍕">Pasta / Pizza 🍕</button>
+          <button type="button" class="chip-btn" data-value="Desserts / Cake 🍰">Desserts / Cake 🍰</button>
+          <button type="button" class="chip-btn" data-value="Surprise me! 🎁">Surprise me! 🎁</button>
+        </div>
+      </div>
+
+      <!-- Question 5: Sweet Note -->
+      <div class="step-pane" data-step="4">
+        <div class="cute-badge">💌 Step 5 of 5 💌</div>
+        <h2 class="step-title">Any sweet request or message for me? 💌</h2>
+        <p class="step-sub">Optional lang, kahit ano gusto mo sabihin 🥺</p>
+        <textarea id="noteInput" class="cute-textarea" maxlength="240" placeholder="Example: Gusto ko ng flowers, photobooth, or mahigpit na hug... 💕"></textarea>
+      </div>
+
+      <div class="planner-nav">
+        <button type="button" class="btn btn-soft" id="prevStepBtn">Back</button>
+        <button type="button" class="btn btn-next" id="nextStepBtn">Next 💕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: Official Date Receipt -->
+  <section class="screen" id="screen5" aria-label="Official Date Receipt">
+    <div class="receipt-wrapper">
+      <div class="love-receipt">
+        <div class="receipt-header">
+          <div class="receipt-meta">♡ SWEET MOMENTS CO. ♡</div>
+          <h2>OFFICIAL DATE RECEIPT</h2>
+          <div class="receipt-meta" id="receiptMeta">ORDER #LOVE-001 • JUST NOW</div>
+          <div class="receipt-stamp">RESERVED FOR CRISTY JANE</div>
+        </div>
+
+        <div class="receipt-rows">
+          <div class="receipt-row">
+            <span class="receipt-label">WITH:</span>
+            <span class="receipt-value">Dan &amp; Cristy Jane</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">DATE TYPE:</span>
+            <span class="receipt-value" id="rDateType">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">DATE &amp; TIME:</span>
+            <span class="receipt-value" id="rDateTime">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">VIBE:</span>
+            <span class="receipt-value" id="rVibe">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">CRAVINGS:</span>
+            <span class="receipt-value" id="rCravings">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">NOTE:</span>
+            <span class="receipt-value" id="rNote">Just being with you 💕</span>
+          </div>
+        </div>
+
+        <div class="receipt-total">
+          <span>TOTAL</span>
+          <span>100% Love &amp; Happiness (FREE)</span>
+        </div>
+
+        <div class="receipt-barcode" aria-hidden="true"></div>
+        <div class="receipt-footer-note">
+          📸 Save or screenshot this receipt and send it to Dan! 💕<br>
+          Thank you for saying yes, Cristy Jane ✨
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-soft" id="editChoicesBtn">Edit Choices</button>
+          <button type="button" class="btn btn-next" id="replayBtn">Replay ↺</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -607,6 +1197,8 @@
   const screen1 = document.getElementById("screen1");
   const screen2 = document.getElementById("screen2");
   const screen3 = document.getElementById("screen3");
+  const screen4 = document.getElementById("screen4");
+  const screen5 = document.getElementById("screen5");
   const flashOverlay = document.getElementById("flashOverlay");
   const enterBtn = document.getElementById("enterBtn");
   const yesBtn = document.getElementById("yesBtn");
@@ -856,6 +1448,8 @@
   });
 
   // --- "YES" BUTTON CELEBRATION ---
+  let plannerTimer = null;
+
   yesBtn.addEventListener("click", () => {
     flashOverlay.classList.add("active");
     startConfettiRain();
@@ -868,6 +1462,247 @@
       screen3.classList.add("active");
     }, 240);
 
+    setTimeout(() => {
+      flashOverlay.classList.remove("active");
+    }, 440);
+
+    // Auto-transition to Date Planner Questionnaire after 3.5 seconds
+    if (plannerTimer) clearTimeout(plannerTimer);
+    plannerTimer = setTimeout(() => {
+      flashOverlay.classList.add("active");
+      setTimeout(() => {
+        screen3.classList.remove("active");
+        screen4.classList.add("active");
+        updatePlannerStepUI();
+      }, 240);
+      setTimeout(() => {
+        flashOverlay.classList.remove("active");
+      }, 460);
+    }, 3500);
+  });
+
+  // --- DATE PLANNER QUESTIONNAIRE LOGIC ---
+  const stepPanes = Array.from(document.querySelectorAll(".step-pane"));
+  const progressDots = Array.from(document.querySelectorAll(".progress-dot"));
+  const prevStepBtn = document.getElementById("prevStepBtn");
+  const nextStepBtn = document.getElementById("nextStepBtn");
+  const monthSelect = document.getElementById("monthSelect");
+  const daySelect = document.getElementById("daySelect");
+  const noteInput = document.getElementById("noteInput");
+
+  const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  const dateAnswers = {
+    dateType: "",
+    month: "",
+    day: "",
+    timeOfDay: "Sunset 🌇",
+    vibe: "",
+    cravings: [],
+    note: ""
+  };
+
+  let currentStep = 0;
+
+  // Populate Month & Day dropdowns
+  (function initDatePicker() {
+    const now = new Date();
+    const defaultMonthIdx = now.getMonth();
+    const defaultDay = now.getDate();
+
+    MONTHS.forEach((m, idx) => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m;
+      if (idx === defaultMonthIdx) opt.selected = true;
+      monthSelect.appendChild(opt);
+    });
+
+    function populateDays() {
+      const mIdx = MONTHS.indexOf(monthSelect.value);
+      const maxDays = new Date(now.getFullYear(), mIdx + 1, 0).getDate();
+      const prevVal = parseInt(daySelect.value, 10) || defaultDay;
+      daySelect.innerHTML = "";
+      for (let d = 1; d <= maxDays; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = String(d);
+        if (d === Math.min(prevVal, maxDays)) opt.selected = true;
+        daySelect.appendChild(opt);
+      }
+      dateAnswers.month = monthSelect.value;
+      dateAnswers.day = daySelect.value;
+    }
+
+    monthSelect.addEventListener("change", populateDays);
+    daySelect.addEventListener("change", () => {
+      dateAnswers.day = daySelect.value;
+    });
+    populateDays();
+  })();
+
+  // Single-select Date Type cards
+  document.querySelectorAll("#dateTypeGrid .option-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll("#dateTypeGrid .option-card").forEach((c) => c.classList.remove("selected"));
+      card.classList.add("selected");
+      dateAnswers.dateType = card.dataset.value;
+      updateNextButtonState();
+    });
+  });
+
+  // Single-select Time of Day chips
+  document.querySelectorAll("#timeChips .chip-btn").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#timeChips .chip-btn").forEach((c) => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      dateAnswers.timeOfDay = chip.dataset.value;
+    });
+  });
+
+  // Single-select Vibe chips
+  document.querySelectorAll("#vibeChips .chip-btn").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#vibeChips .chip-btn").forEach((c) => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      dateAnswers.vibe = chip.dataset.value;
+      updateNextButtonState();
+    });
+  });
+
+  // Multi-select Cravings chips
+  document.querySelectorAll("#cravingChips .chip-btn").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chip.classList.toggle("selected");
+      const val = chip.dataset.value;
+      if (chip.classList.contains("selected")) {
+        if (!dateAnswers.cravings.includes(val)) dateAnswers.cravings.push(val);
+      } else {
+        dateAnswers.cravings = dateAnswers.cravings.filter((item) => item !== val);
+      }
+      updateNextButtonState();
+    });
+  });
+
+  function updateNextButtonState() {
+    if (currentStep === 0) {
+      nextStepBtn.disabled = !dateAnswers.dateType;
+    } else if (currentStep === 2) {
+      nextStepBtn.disabled = !dateAnswers.vibe;
+    } else if (currentStep === 3) {
+      nextStepBtn.disabled = dateAnswers.cravings.length === 0;
+    } else {
+      nextStepBtn.disabled = false;
+    }
+  }
+
+  function updatePlannerStepUI() {
+    stepPanes.forEach((pane, idx) => {
+      pane.classList.toggle("active", idx === currentStep);
+    });
+    progressDots.forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentStep);
+      dot.classList.toggle("done", idx < currentStep);
+    });
+    prevStepBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
+    nextStepBtn.textContent = currentStep === stepPanes.length - 1
+      ? "Generate Our Date Receipt 🧾"
+      : "Next 💕";
+    updateNextButtonState();
+  }
+
+  function renderReceipt() {
+    dateAnswers.note = noteInput.value.trim();
+    const orderNum = "LOVE-" + String(Math.floor(100 + Math.random() * 900));
+    const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    document.getElementById("receiptMeta").textContent = `ORDER #${orderNum} • ${timeStr}`;
+    document.getElementById("rDateType").textContent = dateAnswers.dateType || "Coffee Date ☕";
+    document.getElementById("rDateTime").textContent = `${dateAnswers.month} ${dateAnswers.day} • ${dateAnswers.timeOfDay}`;
+    document.getElementById("rVibe").textContent = dateAnswers.vibe || "Cozy & Comfy 🧸";
+    document.getElementById("rCravings").textContent = dateAnswers.cravings.length
+      ? dateAnswers.cravings.join(", ")
+      : "Surprise me! 🎁";
+    document.getElementById("rNote").textContent = dateAnswers.note || "Just being with you 💕";
+  }
+
+  prevStepBtn.addEventListener("click", () => {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      updatePlannerStepUI();
+    }
+  });
+
+  nextStepBtn.addEventListener("click", () => {
+    if (currentStep < stepPanes.length - 1) {
+      currentStep += 1;
+      updatePlannerStepUI();
+    } else {
+      renderReceipt();
+      flashOverlay.classList.add("active");
+      spawnHeartBurst(22);
+      setTimeout(() => {
+        screen4.classList.remove("active");
+        screen5.classList.add("active");
+      }, 240);
+      setTimeout(() => {
+        flashOverlay.classList.remove("active");
+      }, 440);
+    }
+  });
+
+  // --- RECEIPT BUTTONS ---
+  document.getElementById("editChoicesBtn").addEventListener("click", () => {
+    currentStep = 0;
+    screen5.classList.remove("active");
+    screen4.classList.add("active");
+    updatePlannerStepUI();
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", () => {
+    if (plannerTimer) clearTimeout(plannerTimer);
+
+    // Reset No button state machine
+    noPhase = "text";
+    textStep = 0;
+    dodgeCount = 0;
+    shrinkStep = 0;
+    yesScale = 1;
+    yesBtn.style.setProperty("--yes-scale", 1);
+    noBtn.textContent = "No";
+    noBtn.classList.remove("dodging", "returning", "shrinking");
+    noBtn.style.display = "";
+    noBtn.style.opacity = "1";
+    noBtn.style.transform = "";
+    noBtn.style.pointerEvents = "auto";
+    noBtn.style.left = "";
+    noBtn.style.top = "";
+    noPlaceholder.classList.remove("active");
+    btnRow.appendChild(noBtn);
+    hintPill.textContent = "";
+
+    // Reset planner answers
+    currentStep = 0;
+    dateAnswers.dateType = "";
+    dateAnswers.vibe = "";
+    dateAnswers.cravings = [];
+    dateAnswers.note = "";
+    noteInput.value = "";
+    document.querySelectorAll("#dateTypeGrid .option-card, #vibeChips .chip-btn, #cravingChips .chip-btn").forEach((el) => {
+      el.classList.remove("selected");
+    });
+
+    flashOverlay.classList.add("active");
+    setTimeout(() => {
+      screen5.classList.remove("active");
+      screen4.classList.remove("active");
+      screen3.classList.remove("active");
+      screen2.classList.remove("active");
+      screen1.classList.add("active");
+    }, 240);
     setTimeout(() => {
       flashOverlay.classList.remove("active");
     }, 440);
