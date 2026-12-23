@@ -1727,7 +1727,7 @@
     });
     prevStepBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
     nextStepBtn.textContent = currentStep === stepPanes.length - 1
-      ? "Generate Our Date Receipt 🧾"
+      ? "Generate Our Date Keepsake 💖"
       : "Next 💕";
     updateNextButtonState();
   }
@@ -1941,13 +1941,11 @@
       renderReceipt();
       flashOverlay.classList.add("active");
       spawnHeartBurst(22);
+      if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
+      downloadKeepsakePng();
       setTimeout(() => {
         screen4.classList.remove("active");
         screen5.classList.add("active");
-        if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
-        autoDownloadTimer = setTimeout(() => {
-          downloadKeepsakePng();
-        }, 450);
       }, 240);
       setTimeout(() => {
         flashOverlay.classList.remove("active");
