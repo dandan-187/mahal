@@ -242,106 +242,6 @@
 
 
 
-  /* Subtle floating music pill */
-
-  .music-pill {
-
-    position: fixed;
-
-    top: 14px;
-
-    right: 14px;
-
-    z-index: 60;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 7px;
-
-    padding: 8px 13px;
-
-    border-radius: 999px;
-
-    border: 1.5px solid rgba(255, 255, 255, 0.92);
-
-    background: rgba(255, 255, 255, 0.72);
-
-    backdrop-filter: blur(12px);
-
-    -webkit-backdrop-filter: blur(12px);
-
-    color: var(--rose-deep);
-
-    font-family: 'Quicksand', sans-serif;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    box-shadow: 0 8px 20px rgba(214, 69, 121, 0.2);
-
-    cursor: pointer;
-
-    transition: transform 0.2s ease, background 0.2s ease;
-
-  }
-
-
-
-  .music-pill:active { transform: scale(0.95); }
-
-
-
-  .music-bars {
-
-    display: inline-flex;
-
-    align-items: flex-end;
-
-    gap: 2px;
-
-    height: 12px;
-
-  }
-
-
-
-  .music-bars span {
-
-    width: 3px;
-
-    height: 4px;
-
-    border-radius: 999px;
-
-    background: var(--rose-deep);
-
-    transition: height 0.2s ease;
-
-  }
-
-
-
-  .music-pill.playing .music-bars span:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
-
-  .music-pill.playing .music-bars span:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
-
-  .music-pill.playing .music-bars span:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
-
-
-
-  @keyframes eqBar {
-
-    0%, 100% { height: 3px; }
-
-    50% { height: 12px; }
-
-  }
-
-
-
   #flashOverlay {
 
     position: fixed;
@@ -1972,6 +1872,214 @@
 
 
 
+  /* SCREEN 7: Fullscreen Romantic Photo Finale (mahal.jpg) */
+
+  .photo-finale {
+
+    position: fixed;
+
+    inset: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: radial-gradient(circle at 50% 35%, #ff9ec4 0%, #ff659e 55%, #b8295e 100%);
+
+  }
+
+
+
+  .photo-finale-img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0.75;
+
+    filter: saturate(1.18) contrast(1.05);
+
+    transform: scale(1.06);
+
+    animation: kenBurnsLove 14s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+  }
+
+
+
+  @keyframes kenBurnsLove {
+
+    0% { transform: scale(1.03) translate3d(0, 0, 0); }
+
+    100% { transform: scale(1.13) translate3d(-1.5%, -1.5%, 0); }
+
+  }
+
+
+
+  .photo-pink-veil {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+      radial-gradient(circle at 50% 50%, rgba(255, 240, 246, 0.14) 0%, rgba(255, 117, 159, 0.36) 72%, rgba(138, 31, 71, 0.56) 100%),
+
+      linear-gradient(180deg, rgba(255, 182, 213, 0.25) 0%, rgba(255, 105, 155, 0.18) 50%, rgba(110, 16, 52, 0.58) 100%);
+
+    pointer-events: none;
+
+  }
+
+
+
+  .photo-hearts-layer {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+  }
+
+
+
+  .finale-heart {
+
+    position: absolute;
+
+    bottom: -40px;
+
+    font-size: var(--fh-size, 22px);
+
+    opacity: 0;
+
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
+
+    animation: finaleHeartRise var(--fh-dur, 5.5s) linear infinite;
+
+    animation-delay: var(--fh-delay, 0s);
+
+  }
+
+
+
+  @keyframes finaleHeartRise {
+
+    0% { transform: translate3d(0, 0, 0) scale(0.7) rotate(-12deg); opacity: 0; }
+
+    15% { opacity: 0.92; }
+
+    85% { opacity: 0.85; }
+
+    100% { transform: translate3d(var(--fh-drift, 28px), -112dvh, 0) scale(1.2) rotate(16deg); opacity: 0; }
+
+  }
+
+
+
+  .photo-finale-caption {
+
+    position: relative;
+
+    z-index: 4;
+
+    align-self: flex-end;
+
+    width: min(92vw, 440px);
+
+    margin-bottom: 34px;
+
+    padding: 20px 22px;
+
+    border-radius: 28px;
+
+    background: rgba(255, 240, 246, 0.26);
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+
+    box-shadow: 0 18px 42px rgba(95, 14, 46, 0.35);
+
+    text-align: center;
+
+    color: #fff;
+
+  }
+
+
+
+  .photo-finale-title {
+
+    font-size: clamp(24px, 7vw, 32px);
+
+    font-weight: 700;
+
+    text-shadow: 0 4px 16px rgba(138, 31, 71, 0.65);
+
+    margin-bottom: 6px;
+
+  }
+
+
+
+  .photo-finale-sub {
+
+    font-family: 'Quicksand', sans-serif;
+
+    font-size: 13.5px;
+
+    font-weight: 700;
+
+    color: #fff6fa;
+
+    text-shadow: 0 2px 10px rgba(95, 14, 46, 0.65);
+
+    margin-bottom: 14px;
+
+  }
+
+
+
+  .photo-replay-btn {
+
+    height: 40px;
+
+    padding: 0 22px;
+
+    font-size: 13px;
+
+    color: var(--rose-deep);
+
+    background: rgba(255, 255, 255, 0.9);
+
+    border: 2px solid #fff;
+
+    box-shadow: 0 8px 20px rgba(95, 14, 46, 0.25);
+
+  }
+
+
+
   .burst-layer {
 
     position: fixed;
@@ -2066,17 +2174,9 @@
 
 
 
-  <!-- Background Music (song.mp3) -->
+  <!-- Silent Auto-Looping Background Music (no on-screen control) -->
 
-  <audio id="bgMusic" src="song.mp3" loop preload="auto" playsinline></audio>
-
-  <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
-
-    <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-
-    <span id="musicLabel">song.mp3</span>
-
-  </button>
+  <audio id="bgMusic" src="song.mp3" loop autoplay preload="auto" playsinline></audio>
 
 
 
@@ -2356,7 +2456,7 @@
 
 
 
-  <!-- SCREEN 5: Romantic Date Keepsake Summary (No Auto-Download) -->
+  <!-- SCREEN 5: Romantic Date Keepsake Summary -->
 
   <section class="screen" id="screen5" aria-label="Our Date Keepsake">
 
@@ -2480,6 +2580,30 @@
 
 
 
+  <!-- SCREEN 7: Fullscreen Romantic Photo Finale (mahal.jpg) -->
+
+  <section class="screen photo-finale" id="screen7" aria-label="Mahal Photo Finale">
+
+    <img src="mahal.jpg" alt="Mahal 💖" class="photo-finale-img">
+
+    <div class="photo-pink-veil" aria-hidden="true"></div>
+
+    <div class="photo-hearts-layer" id="photoHeartsLayer" aria-hidden="true"></div>
+
+    <div class="photo-finale-caption">
+
+      <div class="photo-finale-title">Forever My Mahal 💖</div>
+
+      <div class="photo-finale-sub">Cristy Jane &amp; Dan • Every moment with you is my favorite ✨</div>
+
+      <button type="button" class="btn photo-replay-btn" id="finaleReplayBtn">Replay ↺</button>
+
+    </div>
+
+  </section>
+
+
+
 <script>
 
   (function initAmbient() {
@@ -2566,6 +2690,38 @@
 
     }
 
+
+
+    const photoLayer = document.getElementById("photoHeartsLayer");
+
+    if (photoLayer) {
+
+      const finaleSymbols = ["💖", "💕", "💗", "🩷", "✨", "🌸", "💘"];
+
+      for (let i = 0; i < 28; i++) {
+
+        const fh = document.createElement("span");
+
+        fh.className = "finale-heart";
+
+        fh.textContent = finaleSymbols[i % finaleSymbols.length];
+
+        fh.style.left = (Math.random() * 96) + "%";
+
+        fh.style.setProperty("--fh-size", (16 + Math.random() * 22).toFixed(0) + "px");
+
+        fh.style.setProperty("--fh-dur", (4.5 + Math.random() * 6.5).toFixed(1) + "s");
+
+        fh.style.setProperty("--fh-delay", (-Math.random() * 8).toFixed(1) + "s");
+
+        fh.style.setProperty("--fh-drift", ((Math.random() - 0.5) * 110).toFixed(0) + "px");
+
+        photoLayer.appendChild(fh);
+
+      }
+
+    }
+
   })();
 
 
@@ -2581,6 +2737,8 @@
   const screen5 = document.getElementById("screen5");
 
   const screen6 = document.getElementById("screen6");
+
+  const screen7 = document.getElementById("screen7");
 
   const flashOverlay = document.getElementById("flashOverlay");
 
@@ -2600,109 +2758,43 @@
 
 
 
-  // --- BACKGROUND MUSIC (song.mp3) ---
+  // --- SILENT AUTO-LOOPING BACKGROUND MUSIC (song.mp3) ---
 
   const bgMusic = document.getElementById("bgMusic");
-
-  const musicToggleBtn = document.getElementById("musicToggleBtn");
-
-  const musicLabel = document.getElementById("musicLabel");
-
-  let userMutedMusic = false;
-
-
-
-  function syncMusicPill() {
-
-    const isPlaying = bgMusic && !bgMusic.paused;
-
-    musicToggleBtn.classList.toggle("playing", isPlaying);
-
-    musicLabel.textContent = isPlaying ? "Playing ♪" : (userMutedMusic ? "Muted" : "Tap song.mp3");
-
-  }
 
 
 
   function attemptAutoPlayMusic() {
 
-    if (!bgMusic || userMutedMusic) return;
+    if (!bgMusic) return;
 
     bgMusic.loop = true;
 
-    bgMusic.volume = 0.75;
+    bgMusic.volume = 0.8;
 
     const p = bgMusic.play();
 
-    if (p && typeof p.then === "function") {
+    if (p && typeof p.catch === "function") {
 
-      p.then(syncMusicPill).catch(syncMusicPill);
-
-    } else {
-
-      syncMusicPill();
+      p.catch(() => {});
 
     }
 
   }
 
 
-
-  // Try autoplay immediately on site open
 
   attemptAutoPlayMusic();
 
   window.addEventListener("load", attemptAutoPlayMusic, { once: true });
 
+  document.addEventListener("pointerdown", attemptAutoPlayMusic, { passive: true });
 
-
-  // Unlock audio on first gesture anywhere if browser blocked silent autoplay
-
-  function unlockMusicOnGesture() {
-
-    if (!bgMusic || userMutedMusic) return;
-
-    if (bgMusic.paused) {
-
-      attemptAutoPlayMusic();
-
-    }
-
-  }
-
-  document.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
-
-  document.addEventListener("touchstart", unlockMusicOnGesture, { passive: true });
+  document.addEventListener("touchstart", attemptAutoPlayMusic, { passive: true });
 
 
 
-  musicToggleBtn.addEventListener("click", (e) => {
-
-    e.stopPropagation();
-
-    if (!bgMusic) return;
-
-    if (bgMusic.paused) {
-
-      userMutedMusic = false;
-
-      attemptAutoPlayMusic();
-
-    } else {
-
-      userMutedMusic = true;
-
-      bgMusic.pause();
-
-      syncMusicPill();
-
-    }
-
-  });
-
-
-
-  // --- FULLSCREEN ON ENTER (hides address bar when supported) ---
+  // --- FULLSCREEN ON ENTER ---
 
   function enterFullscreenHideBar() {
 
@@ -2738,15 +2830,7 @@
 
     } catch (_) {}
 
-
-
-    // Subtle mobile scroll nudge to help collapse URL bar on browsers without Fullscreen API
-
-    try {
-
-      window.scrollTo(0, 1);
-
-    } catch (_) {}
+    try { window.scrollTo(0, 1); } catch (_) {}
 
   }
 
@@ -2844,8 +2928,6 @@
 
 
 
-  // --- SCREEN 1 -> SCREEN 2 ---
-
   let hasEnteredGate = false;
 
 
@@ -2911,8 +2993,6 @@
   });
 
 
-
-  // --- "NO" BUTTON STATE MACHINE ---
 
   const POST_DODGE_SHRINK_SCALES = [0.65, 0.38, 0.16];
 
@@ -3138,11 +3218,7 @@
 
     }
 
-    if (noPhase === "dodge") {
-
-      triggerFastDodge(e);
-
-    }
+    if (noPhase === "dodge") triggerFastDodge(e);
 
   }, { passive: false });
 
@@ -3160,11 +3236,7 @@
 
     }
 
-    if (noPhase === "dodge") {
-
-      triggerFastDodge(e);
-
-    }
+    if (noPhase === "dodge") triggerFastDodge(e);
 
   }, { passive: false });
 
@@ -3172,11 +3244,7 @@
 
   noBtn.addEventListener("mouseenter", () => {
 
-    if (noPhase === "dodge") {
-
-      triggerFastDodge();
-
-    }
+    if (noPhase === "dodge") triggerFastDodge();
 
   });
 
@@ -3290,8 +3358,6 @@
 
 
 
-  // --- "YES" BUTTON CELEBRATION ---
-
   let plannerTimer = null;
 
 
@@ -3353,8 +3419,6 @@
   });
 
 
-
-  // --- DATE PLANNER QUESTIONNAIRE LOGIC ---
 
   const stepPanes = Array.from(document.querySelectorAll(".step-pane"));
 
@@ -3696,31 +3760,35 @@
 
 
 
-  function forceCloseSite() {
+  // Done -> Fullscreen mahal.jpg romantic finale
 
-    const closeStatus = document.getElementById("closeStatus");
+  document.getElementById("doneCloseBtn").addEventListener("click", () => {
 
-    try { window.close(); } catch (_) {}
+    attemptAutoPlayMusic();
 
-    try { window.open("", "_self").close(); } catch (_) {}
+    enterFullscreenHideBar();
 
-    try { window.location.replace("about:blank"); } catch (_) {}
+    spawnHeartBurst(26);
+
+    startConfettiRain();
+
+    flashOverlay.classList.add("active");
 
     setTimeout(() => {
 
-      if (!window.closed && closeStatus) {
+      screen6.classList.remove("active");
 
-        closeStatus.textContent = "Closing tab... if still open, close browser window.";
+      screen7.classList.add("active");
 
-      }
+    }, 240);
 
-    }, 180);
+    setTimeout(() => {
 
-  }
+      flashOverlay.classList.remove("active");
 
+    }, 500);
 
-
-  document.getElementById("doneCloseBtn").addEventListener("click", forceCloseSite);
+  });
 
 
 
@@ -3788,7 +3856,7 @@
 
 
 
-  document.getElementById("replayBtn").addEventListener("click", () => {
+  function resetToStart() {
 
     if (plannerTimer) clearTimeout(plannerTimer);
 
@@ -3864,6 +3932,8 @@
 
     setTimeout(() => {
 
+      screen7.classList.remove("active");
+
       screen6.classList.remove("active");
 
       screen5.classList.remove("active");
@@ -3884,7 +3954,13 @@
 
     }, 440);
 
-  });
+  }
+
+
+
+  document.getElementById("replayBtn").addEventListener("click", resetToStart);
+
+  document.getElementById("finaleReplayBtn").addEventListener("click", resetToStart);
 
 </script>
 
