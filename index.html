@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hii Cristy Jane 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-1: #fff0f6;
+    --pink-2: #ffd6e8;
+    --pink-3: #ffacc7;
+    --pink-4: #ff759f;
+    --rose-gold: #e6a4b4;
+    --rose-deep: #c93b6b;
+    --berry: #8a1f47;
+    --cream: #fff9fb;
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-border: rgba(255, 255, 255, 0.88);
+    --shadow-pink: 0 18px 45px rgba(235, 94, 145, 0.28);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Fredoka', 'Quicksand', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #fff5f8 0%, #ffe0ec 35%, #ffd1e3 68%, #fff4f7 100%);
+    background-size: 260% 260%;
+    animation: dreamyGradient 10s ease-in-out infinite alternate;
+    color: var(--berry);
+    touch-action: manipulation;
+  }
+
+  @keyframes dreamyGradient {
+    0% { background-position: 0% 20%; }
+    50% { background-position: 100% 70%; }
+    100% { background-position: 20% 100%; }
+  }
+
+  /* BACKGROUND AMBIENT LAYER */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Soft glowing bokeh orbs */
+  .bokeh {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,182,210,0.45) 55%, rgba(255,182,210,0) 75%);
+    filter: blur(6px);
+    will-change: transform, opacity;
+    animation: driftOrb var(--dur, 12s) ease-in-out infinite alternate;
+  }
+
+  @keyframes driftOrb {
+    0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.55; }
+    100% { transform: translate3d(var(--dx, 28px), var(--dy, -36px), 0) scale(1.14); opacity: 0.92; }
+  }
+
+  /* Floating pastel hearts */
+  .bg-heart {
+    position: absolute;
+    bottom: -48px;
+    font-size: var(--size, 22px);
+    opacity: 0;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 4px 10px rgba(255, 117, 159, 0.35));
+    animation: floatHeartUp var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes floatHeartUp {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.75);
+      opacity: 0;
+    }
+    12% { opacity: var(--max-op, 0.78); }
+    85% { opacity: var(--max-op, 0.72); }
+    100% {
+      transform: translate3d(var(--sway, 35px), -114dvh, 0) rotate(14deg) scale(1.12);
+      opacity: 0;
+    }
+  }
+
+  /* Twinkling sparkles */
+  .sparkle {
+    position: absolute;
+    width: var(--s, 14px);
+    height: var(--s, 14px);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .sparkle::before,
+  .sparkle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background: linear-gradient(135deg, #ffffff, #ffd6e8);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 145, 185, 0.7);
+  }
+
+  .sparkle::before { width: 100%; height: 28%; }
+  .sparkle::after { width: 28%; height: 100%; }
+
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1) rotate(45deg); opacity: 1; }
+  }
+
+  /* Flash overlay on screen transition */
+  #flashOverlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,214,232,0.92) 60%, rgba(255,172,199,0.88) 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 90;
+    transition: opacity 0.35s ease;
+  }
+
+  #flashOverlay.active {
+    opacity: 1;
+  }
+
+  /* SCREENS */
+  .screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.94) translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+  }
+
+  /* Glossy Glassmorphic Card */
+  .card {
+    position: relative;
+    width: min(92vw, 410px);
+    padding: 38px 26px 34px;
+    border-radius: 32px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid var(--glass-border);
+    box-shadow:
+      var(--shadow-pink),
+      inset 0 2px 18px rgba(255, 255, 255, 0.9),
+      inset 0 -8px 24px rgba(255, 172, 199, 0.25);
+    text-align: center;
+    overflow: visible;
+    animation: cardFloat 4.2s ease-in-out infinite;
+  }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* Subtle glossy top highlight */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 22px;
+    right: 22px;
+    height: 36%;
+    border-radius: 26px 26px 60px 60px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+
+  .cute-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid #ffbfd6;
+    color: var(--rose-deep);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    box-shadow: 0 6px 16px rgba(255, 130, 172, 0.18);
+    margin-bottom: 16px;
+  }
+
+  .hero-emoji {
+    font-size: clamp(46px, 13vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    display: inline-block;
+    filter: drop-shadow(0 8px 16px rgba(255, 117, 159, 0.35));
+    animation: heartBeat 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    18% { transform: scale(1.13) rotate(3deg); }
+    32% { transform: scale(1.02) rotate(-2deg); }
+    46% { transform: scale(1.1) rotate(2deg); }
+  }
+
+  .title-glow {
+    font-size: clamp(31px, 8.8vw, 42px);
+    font-weight: 700;
+    line-height: 1.18;
+    background: linear-gradient(135deg, #d83a73 0%, #ff6399 48%, #d64579 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(255, 117, 159, 0.35));
+    animation: shimmerText 3.4s linear infinite;
+    margin-bottom: 8px;
+  }
+
+  @keyframes shimmerText {
+    to { background-position: 200% center; }
+  }
+
+  .subtitle {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #b04b72;
+    margin-bottom: 28px;
+    opacity: 0.92;
+  }
+
+  /* Glossy Shimmer Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, opacity 0.25s ease;
+    will-change: transform, left, top;
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -120%;
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-22deg);
+    animation: btnSweep 3.1s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes btnSweep {
+    0%, 28% { left: -120%; }
+    72%, 100% { left: 155%; }
+  }
+
+  .btn:active {
+    transform: scale(0.94);
+  }
+
+  .btn-enter {
+    min-width: 190px;
+    height: 58px;
+    padding: 0 36px;
+    font-size: 19px;
+    letter-spacing: 2.5px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4d88 55%, #e63975 100%);
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 12px 28px rgba(255, 77, 136, 0.45),
+      0 0 22px rgba(255, 133, 179, 0.55),
+      inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    animation: glowPulse 2.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    from {
+      box-shadow:
+        0 10px 24px rgba(255, 77, 136, 0.38),
+        0 0 14px rgba(255, 133, 179, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.5);
+    }
+    to {
+      box-shadow:
+        0 14px 32px rgba(255, 77, 136, 0.58),
+        0 0 30px rgba(255, 133, 179, 0.8),
+        inset 0 2px 8px rgba(255, 255, 255, 0.72);
+    }
+  }
+
+  /* Screen 2 Question & Buttons */
+  .question-title {
+    font-size: clamp(32px, 9vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #d83a73 0%, #ff5c96 52%, #c92e68 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(255, 105, 155, 0.32));
+    animation: shimmerText 3s linear infinite;
+  }
+
+  .btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 76px;
+    margin-top: 22px;
+    position: relative;
+  }
+
+  .btn-yes {
+    min-width: 122px;
+    height: 54px;
+    padding: 0 28px;
+    font-size: 19px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #e0316d 100%);
+    border: 2.5px solid #ffffff;
+    box-shadow:
+      0 10px 24px rgba(255, 71, 133, 0.44),
+      0 0 18px rgba(255, 138, 180, 0.55),
+      inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    z-index: 4;
+    transform: scale(var(--yes-scale, 1));
+  }
+
+  .btn-no {
+    min-width: 118px;
+    height: 54px;
+    padding: 0 22px;
+    font-size: 17px;
+    color: var(--rose-deep);
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6f0 100%);
+    border: 2.5px solid #ffb3ce;
+    box-shadow:
+      0 8px 20px rgba(217, 79, 128, 0.2),
+      inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  .btn-no.dodging {
+    position: fixed;
+    margin: 0;
+    transition: left 0.08s cubic-bezier(0.22, 1, 0.36, 1), top 0.08s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s ease;
+    z-index: 60;
+  }
+
+  .btn-no.returning {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  }
+
+  .btn-no.shrinking {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s ease;
+  }
+
+  /* Invisible placeholder to keep Yes button centered smoothly when No floats */
+  .no-placeholder {
+    display: none;
+    width: 118px;
+    height: 54px;
+    flex-shrink: 0;
+  }
+
+  .no-placeholder.active {
+    display: inline-block;
+  }
+
+  .hint-pill {
+    margin-top: 18px;
+    min-height: 22px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c94575;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  /* Screen 3 Celebration */
+  .celebrate-title {
+    font-size: clamp(29px, 8.2vw, 39px);
+    font-weight: 700;
+    line-height: 1.24;
+    background: linear-gradient(135deg, #d83a73 0%, #ff5c96 45%, #e68a9e 75%, #d6326d 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerText 2.4s linear infinite;
+    margin-bottom: 12px;
+  }
+
+  .celebrate-sub {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #a93b64;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .celebrate-hearts {
+    font-size: 28px;
+    letter-spacing: 6px;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  /* Confetti & Burst Particles */
+  .burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 80;
+  }
+
+  .burst-piece {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    font-size: var(--bp-size, 22px);
+    will-change: transform, opacity;
+    animation: burstFly var(--bp-dur, 1.4s) cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+  }
+
+  @keyframes burstFly {
+    0% {
+      transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      opacity: 1;
+    }
+    70% { opacity: 1; }
+    100% {
+      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -120px))) scale(var(--bp-scale, 1.15)) rotate(var(--rot, 180deg));
+      opacity: 0;
+    }
+  }
+
+  .confetti-rect {
+    position: fixed;
+    top: -16px;
+    width: var(--cw, 10px);
+    height: var(--ch, 16px);
+    border-radius: 4px;
+    background: var(--cc, #ff7aa8);
+    will-change: transform, opacity;
+    animation: confettiFall var(--cdur, 3.2s) linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate3d(var(--cx, 40px), 108dvh, 0) rotate(var(--crot, 720deg)); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Ambient pastel hearts, bokeh orbs & sparkles -->
+  <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
+  <!-- Flash transition overlay -->
+  <div id="flashOverlay" aria-hidden="true"></div>
+
+  <!-- Celebratory burst & confetti layer -->
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <!-- SCREEN 1: Entry Gate -->
+  <section class="screen active" id="screen1" aria-label="Entry">
+    <div class="card">
+      <div class="cute-badge">✨ Special For You ✨</div>
+      <div class="hero-emoji" aria-hidden="true">💖</div>
+      <h1 class="title-glow">Hii Cristy Jane</h1>
+      <p class="subtitle">I made a little cute surprise for you 💕</p>
+      <button class="btn btn-enter" id="enterBtn" type="button">ENTER</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: Date Question -->
+  <section class="screen" id="screen2" aria-label="Date Question">
+    <div class="card" id="questionCard">
+      <div class="cute-badge">💌 Just One Question 💌</div>
+      <div class="hero-emoji" aria-hidden="true">🥰</div>
+      <h2 class="question-title">tara date tayo</h2>
+      <p class="subtitle">Choose wisely po 💖</p>
+
+      <div class="btn-row" id="btnRow">
+        <button class="btn btn-yes" id="yesBtn" type="button">Yes</button>
+        <span class="no-placeholder" id="noPlaceholder" aria-hidden="true"></span>
+        <button class="btn btn-no" id="noBtn" type="button">No</button>
+      </div>
+
+      <div class="hint-pill" id="hintPill"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: Celebration -->
+  <section class="screen" id="screen3" aria-label="Celebration">
+    <div class="card">
+      <div class="cute-badge">🎉 Best Answer Ever 🎉</div>
+      <div class="hero-emoji" aria-hidden="true">💖</div>
+      <h2 class="celebrate-title">Yay!! Date na tayo, Cristy Jane! 🥰💖</h2>
+      <p class="celebrate-sub">Thank you for saying yes!<br>Can’t wait to spend time with you 💕✨</p>
+      <div class="celebrate-hearts" aria-hidden="true">💗 💞 💓</div>
+    </div>
+  </section>
+
+<script>
+  // --- AMBIENT BACKGROUND GENERATOR ---
+  (function initAmbient() {
+    const bg = document.getElementById("bgLayer");
+    if (!bg) return;
+
+    // Glowing bokeh orbs
+    for (let i = 0; i < 8; i++) {
+      const orb = document.createElement("span");
+      orb.className = "bokeh";
+      const size = 90 + Math.random() * 140;
+      orb.style.width = size + "px";
+      orb.style.height = size + "px";
+      orb.style.left = Math.random() * 92 + "%";
+      orb.style.top = Math.random() * 92 + "%";
+      orb.style.setProperty("--dur", (8 + Math.random() * 8) + "s");
+      orb.style.setProperty("--dx", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+      orb.style.setProperty("--dy", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+      bg.appendChild(orb);
+    }
+
+    // Floating pastel hearts
+    const heartSymbols = ["💖", "💗", "💓", "💕", "🩷", "💘", "🤍"];
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("span");
+      heart.className = "bg-heart";
+      heart.textContent = heartSymbols[i % heartSymbols.length];
+      heart.style.left = (Math.random() * 96) + "%";
+      heart.style.setProperty("--size", (15 + Math.random() * 20).toFixed(0) + "px");
+      heart.style.setProperty("--dur", (7 + Math.random() * 9).toFixed(1) + "s");
+      heart.style.setProperty("--delay", (-Math.random() * 12).toFixed(1) + "s");
+      heart.style.setProperty("--sway", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+      heart.style.setProperty("--max-op", (0.45 + Math.random() * 0.4).toFixed(2));
+      bg.appendChild(heart);
+    }
+
+    // Twinkling sparkles
+    for (let i = 0; i < 16; i++) {
+      const sp = document.createElement("span");
+      sp.className = "sparkle";
+      sp.style.left = (4 + Math.random() * 92) + "%";
+      sp.style.top = (4 + Math.random() * 92) + "%";
+      sp.style.setProperty("--s", (10 + Math.random() * 14).toFixed(0) + "px");
+      sp.style.setProperty("--dur", (2.1 + Math.random() * 2.5).toFixed(2) + "s");
+      sp.style.setProperty("--delay", (Math.random() * 3.5).toFixed(2) + "s");
+      bg.appendChild(sp);
+    }
+  })();
+
+  // --- ELEMENTS ---
+  const screen1 = document.getElementById("screen1");
+  const screen2 = document.getElementById("screen2");
+  const screen3 = document.getElementById("screen3");
+  const flashOverlay = document.getElementById("flashOverlay");
+  const enterBtn = document.getElementById("enterBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const btnRow = document.getElementById("btnRow");
+  const noPlaceholder = document.getElementById("noPlaceholder");
+  const hintPill = document.getElementById("hintPill");
+  const burstLayer = document.getElementById("burstLayer");
+
+  // --- SAFE FULLSCREEN REQUEST ---
+  function tryFullscreen() {
+    try {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        const result = req.call(el);
+        if (result && typeof result.catch === "function") {
+          result.catch(() => {});
+        }
+      }
+    } catch (_) {}
+  }
+
+  // --- SMALL CUTE BURST HELPER ---
+  function spawnHeartBurst(count, originX, originY) {
+    const emojis = ["💖", "💕", "💗", "✨", "🩷", "💓", "🥰", "🎀"];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      el.className = "burst-piece";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      if (typeof originX === "number" && typeof originY === "number") {
+        el.style.left = originX + "px";
+        el.style.top = originY + "px";
+      }
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const dist = 70 + Math.random() * 190;
+      el.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(0) + "px");
+      el.style.setProperty("--ty", (Math.sin(angle) * dist - 40).toFixed(0) + "px");
+      el.style.setProperty("--bp-size", (16 + Math.random() * 18).toFixed(0) + "px");
+      el.style.setProperty("--bp-scale", (0.9 + Math.random() * 0.55).toFixed(2));
+      el.style.setProperty("--rot", ((Math.random() - 0.5) * 320).toFixed(0) + "deg");
+      el.style.setProperty("--bp-dur", (0.9 + Math.random() * 0.9).toFixed(2) + "s");
+      burstLayer.appendChild(el);
+      setTimeout(() => el.remove(), 1900);
+    }
+  }
+
+  // --- MASSIVE CONFETTI RAIN FOR YES SCREEN ---
+  function startConfettiRain() {
+    const colors = ["#ff7aa8", "#ff4d88", "#ffd1e3", "#ffffff", "#e6a4b4", "#ffb3ce", "#ffe066"];
+    const launchBatch = (amount) => {
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-rect";
+        piece.style.left = (Math.random() * 100) + "%";
+        piece.style.setProperty("--cc", colors[Math.floor(Math.random() * colors.length)]);
+        piece.style.setProperty("--cw", (7 + Math.random() * 8).toFixed(0) + "px");
+        piece.style.setProperty("--ch", (11 + Math.random() * 12).toFixed(0) + "px");
+        piece.style.setProperty("--cx", ((Math.random() - 0.5) * 140).toFixed(0) + "px");
+        piece.style.setProperty("--crot", (360 + Math.random() * 720).toFixed(0) + "deg");
+        piece.style.setProperty("--cdur", (2.6 + Math.random() * 2.2).toFixed(2) + "s");
+        burstLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    };
+    launchBatch(42);
+    spawnHeartBurst(26);
+    setTimeout(() => launchBatch(28), 650);
+    setTimeout(() => spawnHeartBurst(20), 900);
+  }
+
+  // --- SCREEN 1 -> SCREEN 2 ---
+  enterBtn.addEventListener("click", () => {
+    tryFullscreen();
+    flashOverlay.classList.add("active");
+    spawnHeartBurst(16);
+
+    setTimeout(() => {
+      screen1.classList.remove("active");
+      screen2.classList.add("active");
+    }, 260);
+
+    setTimeout(() => {
+      flashOverlay.classList.remove("active");
+    }, 440);
+  });
+
+  // --- "NO" BUTTON EXACT STATE MACHINE ---
+  // Phases:
+  // 0..3 -> text taps:
+  //   tap 1: "why 🥺"
+  //   tap 2: "please"
+  //   tap 3: "please please"
+  //   tap 4: "No"  -> enters dodge phase
+  // Dodge phase:
+  //   3 ultra-fast dodges on touchstart / pointerdown / mouseenter / click / hold
+  //   right after 3rd dodge, returns smoothly to its original spot beside "Yes"
+  // Shrink phase:
+  //   each tap shrinks: 0.78 -> 0.56 -> 0.36 -> 0.18 -> 0 (hidden & unclickable)
+  const SHRINK_STEPS = [0.78, 0.56, 0.36, 0.18, 0];
+  let noPhase = "text";       // "text" | "dodge" | "shrink" | "gone"
+  let textStep = 0;           // 0..4
+  let dodgeCount = 0;         // 0..3
+  let shrinkStep = 0;         // 0..SHRINK_STEPS.length
+  let yesScale = 1;
+  let lastDodgeTime = 0;
+
+  function growYesButton() {
+    yesScale = Math.min(1.36, +(yesScale + 0.045).toFixed(3));
+    yesBtn.style.setProperty("--yes-scale", yesScale);
+  }
+
+  function moveNoToRandomSafePosition() {
+    const rect = noBtn.getBoundingClientRect();
+    const bw = Math.max(rect.width, 118);
+    const bh = Math.max(rect.height, 54);
+    const pad = 18;
+    const maxX = Math.max(pad, window.innerWidth - bw - pad);
+    const maxY = Math.max(pad, window.innerHeight - bh - pad);
+
+    let nextX = pad + Math.random() * (maxX - pad);
+    let nextY = pad + Math.random() * (maxY - pad);
+
+    // Ensure it visibly jumps away from current spot
+    for (let i = 0; i < 6; i++) {
+      const dist = Math.hypot(nextX - rect.left, nextY - rect.top);
+      if (dist > 95) break;
+      nextX = pad + Math.random() * (maxX - pad);
+      nextY = pad + Math.random() * (maxY - pad);
+    }
+
+    if (!noBtn.classList.contains("dodging")) {
+      noPlaceholder.classList.add("active");
+      document.body.appendChild(noBtn);
+      noBtn.classList.add("dodging");
+    }
+
+    noBtn.style.left = Math.round(nextX) + "px";
+    noBtn.style.top = Math.round(nextY) + "px";
+    noBtn.style.transform = `scale(1) rotate(${((Math.random() - 0.5) * 14).toFixed(1)}deg)`;
+  }
+
+  function returnNoToOriginalSpot() {
+    noBtn.classList.remove("dodging");
+    noBtn.style.left = "";
+    noBtn.style.top = "";
+    noBtn.style.transform = "scale(1) rotate(0deg)";
+    noBtn.classList.add("returning");
+    noPlaceholder.classList.remove("active");
+    btnRow.appendChild(noBtn);
+    noPhase = "shrink";
+    hintPill.textContent = "Okay balik na sya... pero sure ka ba? 🥹";
+    setTimeout(() => noBtn.classList.remove("returning"), 360);
+  }
+
+  function triggerFastDodge(e) {
+    if (noPhase !== "dodge") return;
+    const now = performance.now();
+    // Prevent double-counting a single touch (touchstart + pointerdown + click)
+    if (now - lastDodgeTime < 220) {
+      if (e && e.cancelable) e.preventDefault();
+      return;
+    }
+    lastDodgeTime = now;
+    if (e && e.cancelable) e.preventDefault();
+
+    dodgeCount += 1;
+    growYesButton();
+
+    if (dodgeCount <= 3) {
+      moveNoToRandomSafePosition();
+      hintPill.textContent = dodgeCount < 3 ? `Bleee ang bilis! (${dodgeCount}/3) 😜` : "Last dodge na... 😆";
+      if (dodgeCount === 3) {
+        setTimeout(returnNoToOriginalSpot, 420);
+      }
+    }
+  }
+
+  // React in milliseconds for dodge phase (touch, pointer, mouse hover/hold)
+  noBtn.addEventListener("pointerdown", (e) => {
+    if (noPhase === "dodge") {
+      triggerFastDodge(e);
+    }
+  }, { passive: false });
+
+  noBtn.addEventListener("touchstart", (e) => {
+    if (noPhase === "dodge") {
+      triggerFastDodge(e);
+    }
+  }, { passive: false });
+
+  noBtn.addEventListener("mouseenter", (e) => {
+    if (noPhase === "dodge") {
+      triggerFastDodge(e);
+    }
+  });
+
+  // Main click handler for text & shrink phases
+  noBtn.addEventListener("click", (e) => {
+    if (noPhase === "dodge") {
+      triggerFastDodge(e);
+      return;
+    }
+
+    if (noPhase === "text") {
+      textStep += 1;
+      growYesButton();
+
+      if (textStep === 1) {
+        noBtn.textContent = "why 🥺";
+        hintPill.textContent = "Hala bakit naman 🥺";
+      } else if (textStep === 2) {
+        noBtn.textContent = "please";
+        hintPill.textContent = "Sige na poo 💕";
+      } else if (textStep === 3) {
+        noBtn.textContent = "please please";
+        hintPill.textContent = "Pretty please with sprinkles ✨";
+      } else if (textStep === 4) {
+        noBtn.textContent = "No";
+        noPhase = "dodge";
+        hintPill.textContent = "Huliin mo kung kaya mo 😆";
+      }
+      return;
+    }
+
+    if (noPhase === "shrink") {
+      growYesButton();
+      noBtn.classList.add("shrinking");
+      const scale = SHRINK_STEPS[shrinkStep] ?? 0;
+      shrinkStep += 1;
+
+      if (scale <= 0) {
+        noBtn.style.transform = "scale(0)";
+        noBtn.style.opacity = "0";
+        noBtn.style.pointerEvents = "none";
+        noPhase = "gone";
+        hintPill.textContent = "Wala nang No... Yes na lang! 🥰💖";
+        setTimeout(() => {
+          noBtn.style.display = "none";
+        }, 280);
+      } else {
+        noBtn.style.transform = `scale(${scale})`;
+        noBtn.style.opacity = String(Math.max(0.28, scale));
+        hintPill.textContent = "Lumiit nang lumiit 😆";
+      }
+    }
+  });
+
+  // --- "YES" BUTTON CELEBRATION ---
+  yesBtn.addEventListener("click", () => {
+    flashOverlay.classList.add("active");
+    startConfettiRain();
+
+    // Hide No button cleanly if still floating
+    noBtn.style.display = "none";
+
+    setTimeout(() => {
+      screen2.classList.remove("active");
+      screen3.classList.add("active");
+    }, 240);
+
+    setTimeout(() => {
+      flashOverlay.classList.remove("active");
+    }, 440);
+  });
+</script>
+</body>
+</html>
