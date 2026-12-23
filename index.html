@@ -8,6 +8,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="mobile-web-app-capable" content="yes">
+
 <title>Hii Cristy Jane 💖</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,6 +242,106 @@
 
 
 
+  /* Subtle floating music pill */
+
+  .music-pill {
+
+    position: fixed;
+
+    top: 14px;
+
+    right: 14px;
+
+    z-index: 60;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    border-radius: 999px;
+
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+
+    background: rgba(255, 255, 255, 0.72);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    color: var(--rose-deep);
+
+    font-family: 'Quicksand', sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    box-shadow: 0 8px 20px rgba(214, 69, 121, 0.2);
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease, background 0.2s ease;
+
+  }
+
+
+
+  .music-pill:active { transform: scale(0.95); }
+
+
+
+  .music-bars {
+
+    display: inline-flex;
+
+    align-items: flex-end;
+
+    gap: 2px;
+
+    height: 12px;
+
+  }
+
+
+
+  .music-bars span {
+
+    width: 3px;
+
+    height: 4px;
+
+    border-radius: 999px;
+
+    background: var(--rose-deep);
+
+    transition: height 0.2s ease;
+
+  }
+
+
+
+  .music-pill.playing .music-bars span:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+
+  .music-pill.playing .music-bars span:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
+
+  .music-pill.playing .music-bars span:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+
+
+
+  @keyframes eqBar {
+
+    0%, 100% { height: 3px; }
+
+    50% { height: 12px; }
+
+  }
+
+
+
   #flashOverlay {
 
     position: fixed;
@@ -263,36 +367,6 @@
     opacity: 1;
 
     pointer-events: none !important;
-
-  }
-
-
-
-  /* Auto-SS shutter flash */
-
-  #ssFlashOverlay {
-
-    position: fixed;
-
-    inset: 0;
-
-    background: rgba(255, 255, 255, 0.94);
-
-    opacity: 0;
-
-    pointer-events: none !important;
-
-    z-index: 140;
-
-    transition: opacity 0.16s ease;
-
-  }
-
-
-
-  #ssFlashOverlay.snap {
-
-    opacity: 1;
 
   }
 
@@ -1216,11 +1290,7 @@
 
 
 
-  .option-card:active {
-
-    transform: scale(0.95);
-
-  }
+  .option-card:active { transform: scale(0.95); }
 
 
 
@@ -1902,188 +1972,6 @@
 
 
 
-  .mobile-save-sheet {
-
-    position: fixed;
-
-    inset: 0;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 18px;
-
-    background: rgba(65, 14, 36, 0.56);
-
-    backdrop-filter: blur(10px);
-
-    -webkit-backdrop-filter: blur(10px);
-
-    z-index: 120;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transition: opacity 0.25s ease;
-
-  }
-
-
-
-  .mobile-save-sheet.open {
-
-    opacity: 1;
-
-    pointer-events: auto;
-
-  }
-
-
-
-  .mobile-save-box {
-
-    width: min(92vw, 390px);
-
-    max-height: 88dvh;
-
-    overflow-y: auto;
-
-    padding: 20px 18px 18px;
-
-    border-radius: 28px;
-
-    background: linear-gradient(155deg, #fff8fb 0%, #ffe3ef 100%);
-
-    border: 2px solid #ffffff;
-
-    box-shadow: 0 24px 60px rgba(173, 35, 86, 0.36);
-
-    text-align: center;
-
-  }
-
-
-
-  .mobile-save-title {
-
-    font-size: 20px;
-
-    font-weight: 700;
-
-    color: var(--rose-deep);
-
-    margin-bottom: 4px;
-
-  }
-
-
-
-  .mobile-save-hint {
-
-    font-family: 'Quicksand', sans-serif;
-
-    font-size: 12.5px;
-
-    font-weight: 700;
-
-    color: var(--berry);
-
-    margin-bottom: 12px;
-
-    line-height: 1.4;
-
-  }
-
-
-
-  .mobile-save-img {
-
-    width: 100%;
-
-    max-height: 54dvh;
-
-    object-fit: contain;
-
-    border-radius: 18px;
-
-    border: 2px solid rgba(230, 164, 180, 0.7);
-
-    background: #fff4f8;
-
-    box-shadow: 0 10px 24px rgba(214, 69, 121, 0.2);
-
-    -webkit-touch-callout: default;
-
-    user-select: auto;
-
-    -webkit-user-select: auto;
-
-  }
-
-
-
-  .mobile-save-actions {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin-top: 14px;
-
-  }
-
-
-
-  .mobile-save-actions .btn {
-
-    flex: 1;
-
-    height: 44px;
-
-    font-size: 14px;
-
-  }
-
-
-
-  .mobile-save-link {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex: 1;
-
-    height: 44px;
-
-    border-radius: 999px;
-
-    text-decoration: none;
-
-    font-family: 'Fredoka', 'Quicksand', sans-serif;
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    color: #fff;
-
-    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #e0316d 100%);
-
-    border: 2px solid #fff;
-
-    box-shadow: 0 8px 18px rgba(255, 71, 133, 0.35);
-
-  }
-
-
-
   .burst-layer {
 
     position: fixed;
@@ -2178,11 +2066,23 @@
 
 
 
+  <!-- Background Music (song.mp3) -->
+
+  <audio id="bgMusic" src="song.mp3" loop preload="auto" playsinline></audio>
+
+  <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
+
+    <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+
+    <span id="musicLabel">song.mp3</span>
+
+  </button>
+
+
+
   <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
 
   <div id="flashOverlay" aria-hidden="true"></div>
-
-  <div id="ssFlashOverlay" aria-hidden="true"></div>
 
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
@@ -2456,7 +2356,7 @@
 
 
 
-  <!-- SCREEN 5: Romantic Date Keepsake Result Card -->
+  <!-- SCREEN 5: Romantic Date Keepsake Summary (No Auto-Download) -->
 
   <section class="screen" id="screen5" aria-label="Our Date Keepsake">
 
@@ -2538,7 +2438,7 @@
 
         <div class="keepsake-actions">
 
-          <button type="button" class="btn btn-save" id="saveKeepsakeBtn">Save 💖</button>
+          <button type="button" class="btn btn-save" id="confirmKeepsakeBtn">Lock In Our Date 💖</button>
 
           <button type="button" class="btn btn-soft" id="editChoicesBtn">Return</button>
 
@@ -2568,7 +2468,7 @@
 
       <h2 class="celebrate-title">Sweet Moments Co. — Official Date Confirmed ☺️</h2>
 
-      <p class="celebrate-sub">Your PNG keepsake is ready, Cristy Jane.<br>See you on our date 💕✨</p>
+      <p class="celebrate-sub">Everything is saved in our hearts, Cristy Jane.<br>See you on our date 💕✨</p>
 
       <button type="button" class="btn btn-enter" id="doneCloseBtn">Done</button>
 
@@ -2577,32 +2477,6 @@
     </div>
 
   </section>
-
-
-
-  <!-- Auto-SS Preview Sheet -->
-
-  <div class="mobile-save-sheet" id="mobileSaveSheet" role="dialog" aria-modal="true" aria-labelledby="mobileSaveTitle">
-
-    <div class="mobile-save-box">
-
-      <div class="mobile-save-title" id="mobileSaveTitle">Auto-SS Ready 📸💖</div>
-
-      <p class="mobile-save-hint">Auto-download isn't supported here — here is your auto-captured keepsake. Tap Open/Save or hold to save.</p>
-
-      <img id="mobileSaveImg" class="mobile-save-img" alt="Cristy Jane Date Keepsake Auto-SS PNG">
-
-      <div class="mobile-save-actions">
-
-        <a id="mobileSaveLink" class="mobile-save-link" download="Cristy-Jane-Date-Keepsake-SS.png">Save SS PNG</a>
-
-        <button type="button" class="btn btn-soft" id="closeMobileSaveBtn">Done</button>
-
-      </div>
-
-    </div>
-
-  </div>
 
 
 
@@ -2710,8 +2584,6 @@
 
   const flashOverlay = document.getElementById("flashOverlay");
 
-  const ssFlashOverlay = document.getElementById("ssFlashOverlay");
-
   const enterBtn = document.getElementById("enterBtn");
 
   const yesBtn = document.getElementById("yesBtn");
@@ -2728,25 +2600,151 @@
 
 
 
-  function tryFullscreen() {
+  // --- BACKGROUND MUSIC (song.mp3) ---
+
+  const bgMusic = document.getElementById("bgMusic");
+
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+  const musicLabel = document.getElementById("musicLabel");
+
+  let userMutedMusic = false;
+
+
+
+  function syncMusicPill() {
+
+    const isPlaying = bgMusic && !bgMusic.paused;
+
+    musicToggleBtn.classList.toggle("playing", isPlaying);
+
+    musicLabel.textContent = isPlaying ? "Playing ♪" : (userMutedMusic ? "Muted" : "Tap song.mp3");
+
+  }
+
+
+
+  function attemptAutoPlayMusic() {
+
+    if (!bgMusic || userMutedMusic) return;
+
+    bgMusic.loop = true;
+
+    bgMusic.volume = 0.75;
+
+    const p = bgMusic.play();
+
+    if (p && typeof p.then === "function") {
+
+      p.then(syncMusicPill).catch(syncMusicPill);
+
+    } else {
+
+      syncMusicPill();
+
+    }
+
+  }
+
+
+
+  // Try autoplay immediately on site open
+
+  attemptAutoPlayMusic();
+
+  window.addEventListener("load", attemptAutoPlayMusic, { once: true });
+
+
+
+  // Unlock audio on first gesture anywhere if browser blocked silent autoplay
+
+  function unlockMusicOnGesture() {
+
+    if (!bgMusic || userMutedMusic) return;
+
+    if (bgMusic.paused) {
+
+      attemptAutoPlayMusic();
+
+    }
+
+  }
+
+  document.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
+
+  document.addEventListener("touchstart", unlockMusicOnGesture, { passive: true });
+
+
+
+  musicToggleBtn.addEventListener("click", (e) => {
+
+    e.stopPropagation();
+
+    if (!bgMusic) return;
+
+    if (bgMusic.paused) {
+
+      userMutedMusic = false;
+
+      attemptAutoPlayMusic();
+
+    } else {
+
+      userMutedMusic = true;
+
+      bgMusic.pause();
+
+      syncMusicPill();
+
+    }
+
+  });
+
+
+
+  // --- FULLSCREEN ON ENTER (hides address bar when supported) ---
+
+  function enterFullscreenHideBar() {
 
     try {
 
       const el = document.documentElement;
 
-      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      const req =
+
+        el.requestFullscreen ||
+
+        el.webkitRequestFullscreen ||
+
+        el.mozRequestFullScreen ||
+
+        el.msRequestFullscreen;
 
       if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
 
-        const result = req.call(el);
+        const res = req.call(el, { navigationUI: "hide" });
 
-        if (result && typeof result.catch === "function") {
+        if (res && typeof res.catch === "function") {
 
-          result.catch(() => {});
+          res.catch(() => {
+
+            try { req.call(el); } catch (_) {}
+
+          });
 
         }
 
       }
+
+    } catch (_) {}
+
+
+
+    // Subtle mobile scroll nudge to help collapse URL bar on browsers without Fullscreen API
+
+    try {
+
+      window.scrollTo(0, 1);
 
     } catch (_) {}
 
@@ -2866,7 +2864,9 @@
 
 
 
-    tryFullscreen();
+    enterFullscreenHideBar();
+
+    attemptAutoPlayMusic();
 
     flashOverlay.classList.add("active");
 
@@ -3298,6 +3298,8 @@
 
   yesBtn.addEventListener("click", () => {
 
+    attemptAutoPlayMusic();
+
     flashOverlay.classList.add("active");
 
     startConfettiRain();
@@ -3664,569 +3666,17 @@
 
 
 
-  function wrapCanvasText(ctx, text, maxWidth) {
-
-    const words = String(text || "").split(" ");
-
-    const lines = [];
-
-    let current = "";
-
-    for (const word of words) {
-
-      const candidate = current ? `${current} ${word}` : word;
-
-      if (ctx.measureText(candidate).width <= maxWidth || !current) {
-
-        current = candidate;
-
-      } else {
-
-        lines.push(current);
-
-        current = word;
-
-      }
-
-    }
-
-    if (current) lines.push(current);
-
-    return lines;
-
-  }
-
-
-
-  function triggerSsFlash() {
-
-    if (!ssFlashOverlay) return;
-
-    ssFlashOverlay.classList.add("snap");
-
-    setTimeout(() => ssFlashOverlay.classList.remove("snap"), 180);
-
-  }
-
-
-
-  function buildKeepsakeCanvas() {
-
-    const scale = 2;
-
-    const width = 900;
-
-    const height = 1220;
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = width * scale;
-
-    canvas.height = height * scale;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.scale(scale, scale);
-
-
-
-    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-
-    bgGrad.addColorStop(0, "#fff2f7");
-
-    bgGrad.addColorStop(0.5, "#ffd8e8");
-
-    bgGrad.addColorStop(1, "#fff0f6");
-
-    ctx.fillStyle = bgGrad;
-
-    ctx.fillRect(0, 0, width, height);
-
-
-
-    const orbs = [
-
-      { x: 160, y: 180, r: 190, c: "rgba(255,255,255,0.65)" },
-
-      { x: 760, y: 310, r: 220, c: "rgba(255,158,198,0.34)" },
-
-      { x: 470, y: 1080, r: 250, c: "rgba(255,182,213,0.42)" }
-
-    ];
-
-    orbs.forEach((o) => {
-
-      const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
-
-      g.addColorStop(0, o.c);
-
-      g.addColorStop(1, "rgba(255,255,255,0)");
-
-      ctx.fillStyle = g;
-
-      ctx.beginPath();
-
-      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-
-      ctx.fill();
-
-    });
-
-
-
-    const padX = 64;
-
-    const cardY = 72;
-
-    const cardW = width - padX * 2;
-
-    const cardH = height - cardY * 2;
-
-    const radius = 48;
-
-
-
-    ctx.save();
-
-    ctx.beginPath();
-
-    ctx.roundRect(padX, cardY, cardW, cardH, radius);
-
-    ctx.fillStyle = "rgba(255, 252, 254, 0.92)";
-
-    ctx.shadowColor = "rgba(214, 69, 121, 0.22)";
-
-    ctx.shadowBlur = 40;
-
-    ctx.fill();
-
-    ctx.lineWidth = 5;
-
-    ctx.strokeStyle = "#e6a4b4";
-
-    ctx.stroke();
-
-    ctx.restore();
-
-
-
-    ctx.textAlign = "center";
-
-    ctx.fillStyle = "#c93b6b";
-
-    ctx.font = "700 24px 'Quicksand', sans-serif";
-
-    ctx.fillText("✨ OUR DATE KEEPSAKE ✨", width / 2, 152);
-
-
-
-    ctx.fillStyle = "#b82d62";
-
-    ctx.font = "700 58px 'Fredoka', sans-serif";
-
-    ctx.fillText("For Cristy Jane 💖", width / 2, 224);
-
-
-
-    const stampText = document.getElementById("keepsakeStamp").textContent;
-
-    ctx.fillStyle = "#a9476b";
-
-    ctx.font = "700 22px 'Quicksand', sans-serif";
-
-    ctx.fillText(stampText, width / 2, 270);
-
-
-
-    const items = [
-
-      ["💌 Date Type", document.getElementById("rDateType").textContent],
-
-      ["📅 When", document.getElementById("rDateTime").textContent],
-
-      ["✨ Vibe", document.getElementById("rVibe").textContent],
-
-      ["🍓 Cravings", document.getElementById("rCravings").textContent],
-
-      ["💕 Sweet Note", document.getElementById("rNote").textContent]
-
-    ];
-
-
-
-    let yCursor = 325;
-
-    items.forEach(([label, value]) => {
-
-      ctx.font = "700 24px 'Quicksand', sans-serif";
-
-      const wrapped = wrapCanvasText(ctx, value, 410);
-
-      const boxH = Math.max(88, 36 + wrapped.length * 34);
-
-
-
-      ctx.save();
-
-      ctx.beginPath();
-
-      ctx.roundRect(112, yCursor, width - 224, boxH, 26);
-
-      ctx.fillStyle = "#fff5f9";
-
-      ctx.fill();
-
-      ctx.lineWidth = 2;
-
-      ctx.strokeStyle = "rgba(230, 164, 180, 0.55)";
-
-      ctx.stroke();
-
-      ctx.restore();
-
-
-
-      ctx.textAlign = "left";
-
-      ctx.fillStyle = "#c93b6b";
-
-      ctx.font = "700 24px 'Quicksand', sans-serif";
-
-      ctx.fillText(label, 142, yCursor + 48);
-
-
-
-      ctx.textAlign = "right";
-
-      ctx.fillStyle = "#6b1d3b";
-
-      wrapped.forEach((line, i) => {
-
-        ctx.fillText(line, width - 142, yCursor + 48 + i * 33);
-
-      });
-
-
-
-      yCursor += boxH + 18;
-
-    });
-
-
-
-    ctx.textAlign = "center";
-
-    ctx.fillStyle = "#8a1f47";
-
-    ctx.font = "700 24px 'Quicksand', sans-serif";
-
-    ctx.fillText("100% Love, Sweet Moments & Memories 🌷", width / 2, height - 155);
-
-    ctx.fillStyle = "#b84b74";
-
-    ctx.font = "700 20px 'Quicksand', sans-serif";
-
-    ctx.fillText("Can’t wait to make this day real with you, mahal.", width / 2, height - 116);
-
-
-
-    return canvas;
-
-  }
-
-
-
-  function openMobileSheet(dataUrl, blobUrl, filename) {
-
-    const sheet = document.getElementById("mobileSaveSheet");
-
-    const img = document.getElementById("mobileSaveImg");
-
-    const link = document.getElementById("mobileSaveLink");
-
-    if (img) img.src = dataUrl || blobUrl;
-
-    if (link) {
-
-      link.href = dataUrl || blobUrl;
-
-      link.download = filename;
-
-    }
-
-    if (sheet) sheet.classList.add("open");
-
-  }
-
-
-
-  function triggerDirectDownload(href, filename) {
-
-    const link = document.createElement("a");
-
-    link.href = href;
-
-    link.download = filename;
-
-    link.rel = "noopener";
-
-    link.style.display = "none";
-
-    document.body.appendChild(link);
-
-    link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-
-    setTimeout(() => link.remove(), 400);
-
-  }
-
-
-
-  function runAutoSsFallback(canvas, filename, statusEl, finish) {
-
-    triggerSsFlash();
-
-    const ssDataUrl = canvas.toDataURL("image/png");
-
-    canvas.toBlob((blob) => {
-
-      const blobUrl = blob ? URL.createObjectURL(blob) : "";
-
-      const fileObj = blob && typeof File !== "undefined" ? new File([blob], filename, { type: "image/png" }) : null;
-
-
-
-      if (fileObj && navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileObj] }))) {
-
-        navigator.share({
-
-          files: [fileObj],
-
-          title: "Cristy Jane Date Auto-SS 📸",
-
-          text: "Auto-captured Date Keepsake"
-
-        }).then(() => {
-
-          if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 25000);
-
-          if (statusEl) statusEl.textContent = "Auto-SS saved/shared! 📸💖";
-
-          finish();
-
-        }).catch(() => {
-
-          openMobileSheet(ssDataUrl, blobUrl, filename);
-
-          if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 25000);
-
-          if (statusEl) statusEl.textContent = "Auto-SS captured! Save from the preview sheet 📸💖";
-
-          finish();
-
-        });
-
-      } else {
-
-        openMobileSheet(ssDataUrl, blobUrl, filename);
-
-        if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 25000);
-
-        if (statusEl) statusEl.textContent = "Auto-SS captured! Save from the preview sheet 📸💖";
-
-        finish();
-
-      }
-
-    }, "image/png");
-
-  }
-
-
-
-  function downloadKeepsakePng(onComplete) {
+  document.getElementById("confirmKeepsakeBtn").addEventListener("click", () => {
 
     const statusEl = document.getElementById("saveStatus");
 
-    const saveBtn = document.getElementById("saveKeepsakeBtn");
+    if (statusEl) statusEl.textContent = "Locked in with love 💖";
 
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-
-    const isAndroid = /Android/i.test(navigator.userAgent || "");
-
-    const isInAppWebView = /FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(navigator.userAgent || "");
-
-    const isMobileBrowser = isIOS || isAndroid || isInAppWebView;
-
-
-
-    let completed = false;
-
-    const finish = () => {
-
-      if (completed) return;
-
-      completed = true;
-
-      if (typeof onComplete === "function") {
-
-        setTimeout(onComplete, 520);
-
-      }
-
-    };
-
-
-
-    try {
-
-      const canvas = buildKeepsakeCanvas();
-
-      const safeDay = `${dateAnswers.month || "Date"}-${dateAnswers.day || "Day"}`.replace(/\s+/g, "-");
-
-      const filename = `Cristy-Jane-Date-Keepsake-${safeDay}.png`;
-
-      const dataUrl = canvas.toDataURL("image/png");
-
-
-
-      canvas.toBlob((blob) => {
-
-        const blobUrl = blob ? URL.createObjectURL(blob) : "";
-
-        const revokeLater = () => {
-
-          if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 25000);
-
-        };
-
-
-
-        // If iOS or in-app webview where auto-download is blocked, go straight to Auto-SS
-
-        if (isIOS || isInAppWebView) {
-
-          revokeLater();
-
-          runAutoSsFallback(canvas, filename, statusEl, finish);
-
-          return;
-
-        }
-
-
-
-        let downloaded = false;
-
-        try {
-
-          triggerDirectDownload(dataUrl, filename);
-
-          if (blobUrl) {
-
-            setTimeout(() => triggerDirectDownload(blobUrl, filename), 120);
-
-          }
-
-          downloaded = true;
-
-        } catch (_) {}
-
-
-
-        if (!downloaded || (isMobileBrowser && !isAndroid)) {
-
-          revokeLater();
-
-          runAutoSsFallback(canvas, filename, statusEl, finish);
-
-          return;
-
-        }
-
-
-
-        // Verify download didn't get silently ignored on mobile; if no visibility/blur change, trigger Auto-SS
-
-        if (isMobileBrowser) {
-
-          let sawDownloadEvent = false;
-
-          const markDownload = () => { sawDownloadEvent = true; };
-
-          window.addEventListener("blur", markDownload, { once: true });
-
-          document.addEventListener("visibilitychange", markDownload, { once: true });
-
-
-
-          setTimeout(() => {
-
-            window.removeEventListener("blur", markDownload);
-
-            document.removeEventListener("visibilitychange", markDownload);
-
-            if (!sawDownloadEvent) {
-
-              runAutoSsFallback(canvas, filename, statusEl, finish);
-
-            } else {
-
-              revokeLater();
-
-              if (statusEl) statusEl.textContent = "PNG auto-downloaded! 💖";
-
-              finish();
-
-            }
-
-          }, 950);
-
-        } else {
-
-          revokeLater();
-
-          if (statusEl) statusEl.textContent = "PNG downloaded! Check your Downloads folder. 💖";
-
-          finish();
-
-        }
-
-      }, "image/png");
-
-
-
-      spawnHeartBurst(18);
-
-      if (saveBtn) {
-
-        const prev = saveBtn.textContent;
-
-        saveBtn.textContent = "Saved! 💖";
-
-        setTimeout(() => { saveBtn.textContent = prev; }, 1800);
-
-      }
-
-    } catch (_) {
-
-      const canvas = buildKeepsakeCanvas();
-
-      const safeDay = `${dateAnswers.month || "Date"}-${dateAnswers.day || "Day"}`.replace(/\s+/g, "-");
-
-      runAutoSsFallback(canvas, `Cristy-Jane-Date-Keepsake-${safeDay}.png`, statusEl, finish);
-
-    }
-
-  }
-
-
-
-  function goToConfirmedScreen() {
-
-    flashOverlay.classList.add("active");
+    spawnHeartBurst(22);
 
     startConfettiRain();
+
+    flashOverlay.classList.add("active");
 
     setTimeout(() => {
 
@@ -4234,21 +3684,13 @@
 
       screen6.classList.add("active");
 
-    }, 240);
+    }, 260);
 
     setTimeout(() => {
 
       flashOverlay.classList.remove("active");
 
-    }, 440);
-
-  }
-
-
-
-  document.getElementById("saveKeepsakeBtn").addEventListener("click", () => {
-
-    downloadKeepsakePng(goToConfirmedScreen);
+    }, 480);
 
   });
 
@@ -4279,26 +3721,6 @@
 
 
   document.getElementById("doneCloseBtn").addEventListener("click", forceCloseSite);
-
-
-
-  document.getElementById("closeMobileSaveBtn").addEventListener("click", () => {
-
-    document.getElementById("mobileSaveSheet").classList.remove("open");
-
-  });
-
-
-
-  document.getElementById("mobileSaveSheet").addEventListener("click", (e) => {
-
-    if (e.target.id === "mobileSaveSheet") {
-
-      e.currentTarget.classList.remove("open");
-
-    }
-
-  });
 
 
 
