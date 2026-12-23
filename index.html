@@ -49,7 +49,6 @@
     100% { background-position: 20% 100%; }
   }
 
-  /* BACKGROUND AMBIENT LAYER */
   .bg-layer {
     position: fixed;
     inset: 0;
@@ -58,7 +57,6 @@
     z-index: 0;
   }
 
-  /* Soft glowing bokeh orbs */
   .bokeh {
     position: absolute;
     border-radius: 50%;
@@ -73,7 +71,6 @@
     100% { transform: translate3d(var(--dx, 28px), var(--dy, -36px), 0) scale(1.14); opacity: 0.92; }
   }
 
-  /* Floating pastel hearts */
   .bg-heart {
     position: absolute;
     bottom: -48px;
@@ -86,19 +83,12 @@
   }
 
   @keyframes floatHeartUp {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.75);
-      opacity: 0;
-    }
+    0% { transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.75); opacity: 0; }
     12% { opacity: var(--max-op, 0.78); }
     85% { opacity: var(--max-op, 0.72); }
-    100% {
-      transform: translate3d(var(--sway, 35px), -114dvh, 0) rotate(14deg) scale(1.12);
-      opacity: 0;
-    }
+    100% { transform: translate3d(var(--sway, 35px), -114dvh, 0) rotate(14deg) scale(1.12); opacity: 0; }
   }
 
-  /* Twinkling sparkles */
   .sparkle {
     position: absolute;
     width: var(--s, 14px);
@@ -128,7 +118,6 @@
     50% { transform: scale(1) rotate(45deg); opacity: 1; }
   }
 
-  /* Flash overlay on screen transition */
   #flashOverlay {
     position: fixed;
     inset: 0;
@@ -144,7 +133,6 @@
     pointer-events: none !important;
   }
 
-  /* SCREENS */
   .screen {
     position: fixed;
     inset: 0;
@@ -166,7 +154,6 @@
     z-index: 10;
   }
 
-  /* Glossy Glassmorphic Card */
   .card {
     position: relative;
     z-index: 12;
@@ -192,7 +179,6 @@
     50% { transform: translateY(-7px); }
   }
 
-  /* Subtle glossy top highlight */
   .card::before {
     content: "";
     position: absolute;
@@ -265,7 +251,6 @@
     opacity: 0.92;
   }
 
-  /* Glossy Shimmer Buttons */
   .btn {
     position: relative;
     display: inline-flex;
@@ -340,7 +325,6 @@
     }
   }
 
-  /* Screen 2 Question & Buttons */
   .question-title {
     font-size: clamp(32px, 9vw, 44px);
     font-weight: 700;
@@ -430,34 +414,10 @@
     display: none;
   }
 
-  /* Invisible placeholder to keep Yes button centered smoothly when No floats */
-  const SHRINK_STEPS = [0.84, 0.68, 0.54, 0.42];
-  const MICRO_LOCK_SCALE = 0.72;
-  let noPhase = "text";       // "text" | "dodge" | "shrink" | "locked"
-  let textStep = 0;           // 0..4
-  let dodgeCount = 0;         // 0..3
-  let shrinkStep = 0;         // 0..SHRINK_STEPS.length
-  let yesScale = 1;
-  let lastDodgeTime = 0;
-
-  function lockNoMicroButton() {
-    noPhase = "locked";
-    noBtn.textContent = "No";
-    noBtn.classList.remove("dodging", "returning");
-    noBtn.classList.add("shrinking", "micro-locked");
-    noBtn.style.left = "";
-    noBtn.style.top = "";
-    noBtn.style.display = "inline-flex";
-    noBtn.style.transform = `scale(${MICRO_LOCK_SCALE})`;
-    noBtn.style.opacity = "0.45";
-    noBtn.style.pointerEvents = "none";
-    noPlaceholder.classList.remove("active");
-    if (noBtn.parentElement !== btnRow) {
-      btnRow.appendChild(noBtn);
-    }
-    noBtn.disabled = true;
-    noBtn.setAttribute("aria-disabled", "true");
-    hintPill.textContent = "Naka-ghost mode na yung No... Yes na lang po 🥰💖";
+  .no-placeholder {
+    display: none;
+    width: 118px;
+    height: 54px;
   }
 
   .no-placeholder.active {
@@ -474,7 +434,6 @@
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
 
-  /* Screen 3 Celebration */
   .celebrate-title {
     font-size: clamp(29px, 8.2vw, 39px);
     font-weight: 700;
@@ -518,7 +477,6 @@
     to { opacity: 1; transform: translateY(-2px); }
   }
 
-  /* Screen 4: Date Planner Questionnaire */
   .planner-card {
     width: min(94vw, 430px);
     max-height: 88dvh;
@@ -676,7 +634,6 @@
     box-shadow: 0 8px 18px rgba(255, 77, 136, 0.4);
   }
 
-  /* Date Picker Inputs */
   .picker-grid {
     display: grid;
     grid-template-columns: 1.3fr 0.85fr;
@@ -773,7 +730,6 @@
     box-shadow: none;
   }
 
-  /* Screen 5: Romantic Date Keepsake Result Card (NO receipt/barcode/thermal edges) */
   .keepsake-wrapper {
     width: min(94vw, 430px);
     max-height: 92dvh;
@@ -979,7 +935,6 @@
     color: var(--rose-deep);
   }
 
-  /* Mobile Save Preview Sheet (fallback for iOS Safari / in-app webviews) */
   .mobile-save-sheet {
     position: fixed;
     inset: 0;
@@ -1071,7 +1026,6 @@
     box-shadow: 0 8px 18px rgba(255, 71, 133, 0.35);
   }
 
-  /* Confetti & Burst Particles */
   .burst-layer {
     position: fixed;
     inset: 0;
@@ -1079,6 +1033,7 @@
     overflow: hidden;
     z-index: 80;
   }
+
   .burst-layer * {
     pointer-events: none !important;
   }
@@ -1093,15 +1048,9 @@
   }
 
   @keyframes burstFly {
-    0% {
-      transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
-      opacity: 1;
-    }
+    0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
     70% { opacity: 1; }
-    100% {
-      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -120px))) scale(var(--bp-scale, 1.15)) rotate(var(--rot, 180deg));
-      opacity: 0;
-    }
+    100% { transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -120px))) scale(var(--bp-scale, 1.15)) rotate(var(--rot, 180deg)); opacity: 0; }
   }
 
   .confetti-rect {
@@ -1124,13 +1073,8 @@
 </head>
 <body>
 
-  <!-- Ambient pastel hearts, bokeh orbs & sparkles -->
   <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
-
-  <!-- Flash transition overlay -->
   <div id="flashOverlay" aria-hidden="true"></div>
-
-  <!-- Celebratory burst & confetti layer -->
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
   <!-- SCREEN 1: Entry Gate -->
@@ -1185,7 +1129,6 @@
         <span class="progress-dot"></span>
       </div>
 
-      <!-- Question 1: Date Type -->
       <div class="step-pane active" data-step="0">
         <div class="cute-badge">💌 Step 1 of 5 💌</div>
         <h2 class="step-title">Anong klaseng date ang gusto mo? 💕</h2>
@@ -1201,7 +1144,6 @@
         </div>
       </div>
 
-      <!-- Question 2: Date & Time -->
       <div class="step-pane" data-step="1">
         <div class="cute-badge">📅 Step 2 of 5 📅</div>
         <h2 class="step-title">Kailan tayo magde-date? 📅</h2>
@@ -1224,7 +1166,6 @@
         </div>
       </div>
 
-      <!-- Question 3: Vibe / Outfit -->
       <div class="step-pane" data-step="2">
         <div class="cute-badge">✨ Step 3 of 5 ✨</div>
         <h2 class="step-title">Anong vibe / outfit natin? ✨</h2>
@@ -1237,7 +1178,6 @@
         </div>
       </div>
 
-      <!-- Question 4: Food / Drinks Cravings -->
       <div class="step-pane" data-step="3">
         <div class="cute-badge">🍓 Step 4 of 5 🍓</div>
         <h2 class="step-title">Anong food / drinks cravings mo? 🍓</h2>
@@ -1251,7 +1191,6 @@
         </div>
       </div>
 
-      <!-- Question 5: Sweet Note -->
       <div class="step-pane" data-step="4">
         <div class="cute-badge">💌 Step 5 of 5 💌</div>
         <h2 class="step-title">Any sweet request or message for me? 💌</h2>
@@ -1262,18 +1201,6 @@
       <div class="planner-nav">
         <button type="button" class="btn btn-soft" id="prevStepBtn">Back</button>
         <button type="button" class="btn btn-next" id="nextStepBtn">Next 💕</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 5: Official Date Receipt -->
-  <section class="screen" id="screen5" aria-label="Official Date Receipt">
-    <div class="receipt-wrapper">
-      <div class="love-receipt">
-        <div class="receipt-header">
-          <div class="receipt-meta">♡ SWEET MOMENTS CO. ♡</div>
-          <h2>OFFICIAL DATE RECEIPT</h2>
-        </div>
       </div>
     </div>
   </section>
@@ -1354,12 +1281,10 @@
   </div>
 
 <script>
-  // --- AMBIENT BACKGROUND GENERATOR ---
   (function initAmbient() {
     const bg = document.getElementById("bgLayer");
     if (!bg) return;
 
-    // Glowing bokeh orbs
     for (let i = 0; i < 8; i++) {
       const orb = document.createElement("span");
       orb.className = "bokeh";
@@ -1374,7 +1299,6 @@
       bg.appendChild(orb);
     }
 
-    // Floating pastel hearts
     const heartSymbols = ["💖", "💗", "💓", "💕", "🩷", "💘", "🤍"];
     for (let i = 0; i < 20; i++) {
       const heart = document.createElement("span");
@@ -1389,7 +1313,6 @@
       bg.appendChild(heart);
     }
 
-    // Twinkling sparkles
     for (let i = 0; i < 16; i++) {
       const sp = document.createElement("span");
       sp.className = "sparkle";
@@ -1402,7 +1325,6 @@
     }
   })();
 
-  // --- ELEMENTS ---
   const screen1 = document.getElementById("screen1");
   const screen2 = document.getElementById("screen2");
   const screen3 = document.getElementById("screen3");
@@ -1418,7 +1340,6 @@
   const hintPill = document.getElementById("hintPill");
   const burstLayer = document.getElementById("burstLayer");
 
-  // --- SAFE FULLSCREEN REQUEST ---
   function tryFullscreen() {
     try {
       const el = document.documentElement;
@@ -1432,7 +1353,6 @@
     } catch (_) {}
   }
 
-  // --- SMALL CUTE BURST HELPER ---
   function spawnHeartBurst(count, originX, originY) {
     const emojis = ["💖", "💕", "💗", "✨", "🩷", "💓", "🥰", "🎀"];
     for (let i = 0; i < count; i++) {
@@ -1456,7 +1376,6 @@
     }
   }
 
-  // --- MASSIVE CONFETTI RAIN FOR YES SCREEN ---
   function startConfettiRain() {
     const colors = ["#ff7aa8", "#ff4d88", "#ffd1e3", "#ffffff", "#e6a4b4", "#ffb3ce", "#ffe066"];
     const launchBatch = (amount) => {
@@ -1513,24 +1432,12 @@
     }
   });
 
-  // --- "NO" BUTTON EXACT STATE MACHINE ---
-  // Phases:
-  // "text" -> text taps:
-  //   tap 1: "why 🥺"
-  //   tap 2: "please"
-  //   tap 3: "please please"
-  //   tap 4: "No" -> enters dodge phase
-  // "dodge" -> 3 ultra-fast dodges on touchstart / pointerdown / mouseenter / click / hold
-  //   right after 3rd dodge, returns smoothly to its original spot beside "Yes"
-  // "shrink" -> after returning, each click shrinks:
-  //   click 1: ~0.65x
-  //   click 2: ~0.38x
-  //   click 3: tiny micro state (~0.16x with min-width/height ~14px x 10px, opacity ~0.55) -> locked
+  // --- "NO" BUTTON STATE MACHINE ---
   const POST_DODGE_SHRINK_SCALES = [0.65, 0.38, 0.16];
-  let noPhase = "text";       // "text" | "dodge" | "shrink" | "locked"
-  let textStep = 0;           // 0..4
-  let dodgeCount = 0;         // 0..3
-  let shrinkClickCount = 0;   // 0..3
+  let noPhase = "text";
+  let textStep = 0;
+  let dodgeCount = 0;
+  let shrinkClickCount = 0;
   let yesScale = 1;
   let lastDodgeTime = 0;
 
@@ -1660,7 +1567,6 @@
     }
   });
 
-  // Main click handler for text progression, dodge, post-dodge shrinking, and lock guard
   noBtn.addEventListener("click", (e) => {
     if (noPhase === "locked" || noBtn.disabled || noBtn.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
@@ -1721,8 +1627,6 @@
   yesBtn.addEventListener("click", () => {
     flashOverlay.classList.add("active");
     startConfettiRain();
-
-    // Hide No button cleanly if still floating
     noBtn.style.display = "none";
 
     setTimeout(() => {
@@ -1734,7 +1638,6 @@
       flashOverlay.classList.remove("active");
     }, 440);
 
-    // Auto-transition to Date Planner Questionnaire after 3.5 seconds
     if (plannerTimer) clearTimeout(plannerTimer);
     plannerTimer = setTimeout(() => {
       flashOverlay.classList.add("active");
@@ -1775,7 +1678,6 @@
 
   let currentStep = 0;
 
-  // Populate Month & Day dropdowns
   (function initDatePicker() {
     const now = new Date();
     const defaultMonthIdx = now.getMonth();
@@ -1812,7 +1714,6 @@
     populateDays();
   })();
 
-  // Single-select Date Type cards
   document.querySelectorAll("#dateTypeGrid .option-card").forEach((card) => {
     card.addEventListener("click", () => {
       document.querySelectorAll("#dateTypeGrid .option-card").forEach((c) => c.classList.remove("selected"));
@@ -1822,7 +1723,6 @@
     });
   });
 
-  // Single-select Time of Day chips
   document.querySelectorAll("#timeChips .chip-btn").forEach((chip) => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#timeChips .chip-btn").forEach((c) => c.classList.remove("selected"));
@@ -1831,7 +1731,6 @@
     });
   });
 
-  // Single-select Vibe chips
   document.querySelectorAll("#vibeChips .chip-btn").forEach((chip) => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#vibeChips .chip-btn").forEach((c) => c.classList.remove("selected"));
@@ -1841,7 +1740,6 @@
     });
   });
 
-  // Multi-select Cravings chips
   document.querySelectorAll("#cravingChips .chip-btn").forEach((chip) => {
     chip.addEventListener("click", () => {
       chip.classList.toggle("selected");
@@ -1876,9 +1774,7 @@
       dot.classList.toggle("done", idx < currentStep);
     });
     prevStepBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
-    nextStepBtn.textContent = currentStep === stepPanes.length - 1
-      ? "Next 💕"
-      : "Next 💕";
+    nextStepBtn.textContent = "Next 💕";
     updateNextButtonState();
   }
 
@@ -1912,7 +1808,6 @@
     }
   }
 
-  // --- AUTOMATIC HIGH-RES PNG DOWNLOAD OF KEEPSAKE RESULT ---
   function wrapCanvasText(ctx, text, maxWidth) {
     const words = String(text || "").split(" ");
     const lines = [];
@@ -1930,10 +1825,18 @@
     return lines;
   }
 
-  function downloadKeepsakePng() {
-    const statusEl = document.getElementById("saveStatus");
-    const saveBtn = document.getElementById("saveKeepsakeBtn");
-    const isMobileBrowser = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(navigator.userAgent || "");
+  function openMobileSheet(dataUrl, blobUrl, filename) {
+    const sheet = document.getElementById("mobileSaveSheet");
+    const img = document.getElementById("mobileSaveImg");
+    const link = document.getElementById("mobileSaveLink");
+    if (img) img.src = blobUrl || dataUrl;
+    if (link) {
+      link.href = blobUrl || dataUrl;
+      link.download = filename;
+    }
+    if (sheet) sheet.classList.add("open");
+  }
+
   function downloadKeepsakePng(onComplete) {
     const statusEl = document.getElementById("saveStatus");
     const saveBtn = document.getElementById("saveKeepsakeBtn");
@@ -1957,7 +1860,6 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
 
-      // Dreamy pastel pink background
       const bgGrad = ctx.createLinearGradient(0, 0, width, height);
       bgGrad.addColorStop(0, "#fff2f7");
       bgGrad.addColorStop(0.5, "#ffd8e8");
@@ -1965,7 +1867,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Soft glowing bokeh circles
       const orbs = [
         { x: 160, y: 180, r: 190, c: "rgba(255,255,255,0.65)" },
         { x: 760, y: 310, r: 220, c: "rgba(255,158,198,0.34)" },
@@ -1981,7 +1882,6 @@
         ctx.fill();
       });
 
-      // Rounded keepsake card
       const padX = 64;
       const cardY = 72;
       const cardW = width - padX * 2;
@@ -1990,7 +1890,7 @@
 
       ctx.save();
       ctx.beginPath();
-      ctx.roundRect(cardY - 8, cardY, cardW, cardH, radius);
+      ctx.roundRect(padX, cardY, cardW, cardH, radius);
       ctx.fillStyle = "rgba(255, 252, 254, 0.92)";
       ctx.shadowColor = "rgba(214, 69, 121, 0.22)";
       ctx.shadowBlur = 40;
@@ -2000,7 +1900,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Header
       ctx.textAlign = "center";
       ctx.fillStyle = "#c93b6b";
       ctx.font = "700 24px 'Quicksand', sans-serif";
@@ -2015,7 +1914,6 @@
       ctx.font = "700 22px 'Quicksand', sans-serif";
       ctx.fillText(stampText, width / 2, 270);
 
-      // Summary rows
       const items = [
         ["💌 Date Type", document.getElementById("rDateType").textContent],
         ["📅 When", document.getElementById("rDateTime").textContent],
@@ -2054,7 +1952,6 @@
         yCursor += boxH + 18;
       });
 
-      // Romantic footer note
       ctx.textAlign = "center";
       ctx.fillStyle = "#8a1f47";
       ctx.font = "700 24px 'Quicksand', sans-serif";
@@ -2073,7 +1970,6 @@
           if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
         };
 
-        // 1. Direct anchor download first (PC & supported Android browsers)
         let anchorTriggered = false;
         try {
           const link = document.createElement("a");
@@ -2086,7 +1982,6 @@
           anchorTriggered = true;
         } catch (_) {}
 
-        // 2. On mobile, try Web Share PNG file if supported; otherwise open preview sheet fallback
         const canShareFile = Boolean(
           isMobileBrowser &&
           blob &&
@@ -2167,16 +2062,23 @@
       }
     }, 260);
   });
+
   document.getElementById("closeMobileSaveBtn").addEventListener("click", () => {
     document.getElementById("mobileSaveSheet").classList.remove("open");
   });
+
   document.getElementById("mobileSaveSheet").addEventListener("click", (e) => {
     if (e.target.id === "mobileSaveSheet") {
       e.currentTarget.classList.remove("open");
     }
   });
 
-  let autoDownloadTimer = null;
+  prevStepBtn.addEventListener("click", () => {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      updatePlannerStepUI();
+    }
+  });
 
   nextStepBtn.addEventListener("click", () => {
     if (currentStep < stepPanes.length - 1) {
@@ -2186,7 +2088,6 @@
       renderReceipt();
       flashOverlay.classList.add("active");
       spawnHeartBurst(22);
-      if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
       setTimeout(() => {
         screen4.classList.remove("active");
         screen5.classList.add("active");
@@ -2197,9 +2098,7 @@
     }
   });
 
-  // --- RECEIPT BUTTONS ---
   document.getElementById("editChoicesBtn").addEventListener("click", () => {
-    if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
     currentStep = stepPanes.length - 1;
     screen5.classList.remove("active");
     screen4.classList.add("active");
@@ -2208,10 +2107,8 @@
 
   document.getElementById("replayBtn").addEventListener("click", () => {
     if (plannerTimer) clearTimeout(plannerTimer);
-    if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
     hasEnteredGate = false;
 
-    // Reset No button state machine
     noPhase = "text";
     textStep = 0;
     dodgeCount = 0;
@@ -2234,7 +2131,6 @@
     btnRow.appendChild(noBtn);
     hintPill.textContent = "";
 
-    // Reset planner answers
     currentStep = 0;
     dateAnswers.dateType = "";
     dateAnswers.vibe = "";
