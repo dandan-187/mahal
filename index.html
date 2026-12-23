@@ -18,7 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -1904,7 +1904,7 @@
 
     opacity: 0.75;
 
-    filter: saturate(1.18) contrast(1.05);
+    filter: saturate(1.22) contrast(1.06);
 
     transform: scale(1.06);
 
@@ -1934,9 +1934,9 @@
 
     background:
 
-      radial-gradient(circle at 50% 50%, rgba(255, 240, 246, 0.14) 0%, rgba(255, 117, 159, 0.36) 72%, rgba(138, 31, 71, 0.56) 100%),
+      radial-gradient(circle at 50% 55%, rgba(255, 240, 246, 0.12) 0%, rgba(255, 117, 159, 0.34) 68%, rgba(115, 18, 56, 0.68) 100%),
 
-      linear-gradient(180deg, rgba(255, 182, 213, 0.25) 0%, rgba(255, 105, 155, 0.18) 50%, rgba(110, 16, 52, 0.58) 100%);
+      linear-gradient(180deg, rgba(255, 182, 213, 0.2) 0%, rgba(255, 105, 155, 0.14) 48%, rgba(92, 10, 44, 0.76) 100%);
 
     pointer-events: none;
 
@@ -1994,7 +1994,7 @@
 
 
 
-  .photo-finale-caption {
+  .photo-finale-bottom {
 
     position: relative;
 
@@ -2002,79 +2002,117 @@
 
     align-self: flex-end;
 
-    width: min(92vw, 440px);
+    width: min(92vw, 430px);
 
     margin-bottom: 34px;
 
-    padding: 20px 22px;
+    padding: 20px 22px 22px;
 
     border-radius: 28px;
 
-    background: rgba(255, 240, 246, 0.26);
+    background: rgba(255, 224, 237, 0.28);
 
     backdrop-filter: blur(14px);
 
     -webkit-backdrop-filter: blur(14px);
 
-    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
 
-    box-shadow: 0 18px 42px rgba(95, 14, 46, 0.35);
+    box-shadow: 0 18px 42px rgba(95, 14, 46, 0.42);
 
     text-align: center;
 
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 14px;
+
+  }
+
+
+
+  .love-you-text {
+
+    font-family: 'Pacifico', 'Fredoka', cursive;
+
+    font-size: clamp(30px, 8.8vw, 42px);
+
+    line-height: 1.25;
+
+    background: linear-gradient(90deg, #ffffff 0%, #ffd6e8 35%, #ff85b3 65%, #ffffff 100%);
+
+    background-size: 220% auto;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    filter: drop-shadow(0 4px 16px rgba(138, 31, 71, 0.85));
+
+    animation: loveShimmer 3.2s linear infinite, loveFloatGlow 2.4s ease-in-out infinite alternate;
+
+  }
+
+
+
+  @keyframes loveShimmer {
+
+    to { background-position: 220% center; }
+
+  }
+
+
+
+  @keyframes loveFloatGlow {
+
+    from { transform: translateY(0) scale(0.98); }
+
+    to { transform: translateY(-5px) scale(1.03); }
+
+  }
+
+
+
+  .photo-close-btn {
+
+    min-width: 148px;
+
+    height: 44px;
+
+    padding: 0 26px;
+
+    font-size: 15px;
+
     color: #fff;
 
-  }
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #d92b68 100%);
 
+    border: 2px solid #fff;
 
-
-  .photo-finale-title {
-
-    font-size: clamp(24px, 7vw, 32px);
-
-    font-weight: 700;
-
-    text-shadow: 0 4px 16px rgba(138, 31, 71, 0.65);
-
-    margin-bottom: 6px;
+    box-shadow: 0 10px 24px rgba(95, 14, 46, 0.35);
 
   }
 
 
 
-  .photo-finale-sub {
+  .finale-close-note {
+
+    min-height: 16px;
 
     font-family: 'Quicksand', sans-serif;
 
-    font-size: 13.5px;
+    font-size: 12px;
 
     font-weight: 700;
 
     color: #fff6fa;
 
-    text-shadow: 0 2px 10px rgba(95, 14, 46, 0.65);
-
-    margin-bottom: 14px;
-
-  }
-
-
-
-  .photo-replay-btn {
-
-    height: 40px;
-
-    padding: 0 22px;
-
-    font-size: 13px;
-
-    color: var(--rose-deep);
-
-    background: rgba(255, 255, 255, 0.9);
-
-    border: 2px solid #fff;
-
-    box-shadow: 0 8px 20px rgba(95, 14, 46, 0.25);
+    text-shadow: 0 2px 8px rgba(95, 14, 46, 0.7);
 
   }
 
@@ -2590,13 +2628,13 @@
 
     <div class="photo-hearts-layer" id="photoHeartsLayer" aria-hidden="true"></div>
 
-    <div class="photo-finale-caption">
+    <div class="photo-finale-bottom">
 
-      <div class="photo-finale-title">Forever My Mahal 💖</div>
+      <div class="love-you-text">I love you mahal 💖</div>
 
-      <div class="photo-finale-sub">Cristy Jane &amp; Dan • Every moment with you is my favorite ✨</div>
+      <button type="button" class="btn photo-close-btn" id="finaleCloseBtn">Close</button>
 
-      <button type="button" class="btn photo-replay-btn" id="finaleReplayBtn">Replay ↺</button>
+      <div class="finale-close-note" id="finaleCloseNote" aria-live="polite"></div>
 
     </div>
 
@@ -2698,7 +2736,7 @@
 
       const finaleSymbols = ["💖", "💕", "💗", "🩷", "✨", "🌸", "💘"];
 
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 32; i++) {
 
         const fh = document.createElement("span");
 
@@ -2710,7 +2748,7 @@
 
         fh.style.setProperty("--fh-size", (16 + Math.random() * 22).toFixed(0) + "px");
 
-        fh.style.setProperty("--fh-dur", (4.5 + Math.random() * 6.5).toFixed(1) + "s");
+        fh.style.setProperty("--fh-dur", (4.2 + Math.random() * 6.5).toFixed(1) + "s");
 
         fh.style.setProperty("--fh-delay", (-Math.random() * 8).toFixed(1) + "s");
 
@@ -2758,8 +2796,6 @@
 
 
 
-  // --- SILENT AUTO-LOOPING BACKGROUND MUSIC (song.mp3) ---
-
   const bgMusic = document.getElementById("bgMusic");
 
 
@@ -2793,8 +2829,6 @@
   document.addEventListener("touchstart", attemptAutoPlayMusic, { passive: true });
 
 
-
-  // --- FULLSCREEN ON ENTER ---
 
   function enterFullscreenHideBar() {
 
@@ -3760,8 +3794,6 @@
 
 
 
-  // Done -> Fullscreen mahal.jpg romantic finale
-
   document.getElementById("doneCloseBtn").addEventListener("click", () => {
 
     attemptAutoPlayMusic();
@@ -3787,6 +3819,44 @@
       flashOverlay.classList.remove("active");
 
     }, 500);
+
+  });
+
+
+
+  document.getElementById("finaleCloseBtn").addEventListener("click", () => {
+
+    const noteEl = document.getElementById("finaleCloseNote");
+
+    if (bgMusic) {
+
+      try { bgMusic.pause(); } catch (_) {}
+
+    }
+
+    try {
+
+      window.open("", "_self");
+
+      window.close();
+
+    } catch (_) {}
+
+    try {
+
+      window.location.replace("about:blank");
+
+    } catch (_) {}
+
+    setTimeout(() => {
+
+      if (!window.closed && noteEl) {
+
+        noteEl.textContent = "Blocked by browser — you can close this tab now 💖";
+
+      }
+
+    }, 300);
 
   });
 
@@ -3856,7 +3926,7 @@
 
 
 
-  function resetToStart() {
+  document.getElementById("replayBtn").addEventListener("click", () => {
 
     if (plannerTimer) clearTimeout(plannerTimer);
 
@@ -3954,13 +4024,7 @@
 
     }, 440);
 
-  }
-
-
-
-  document.getElementById("replayBtn").addEventListener("click", resetToStart);
-
-  document.getElementById("finaleReplayBtn").addEventListener("click", resetToStart);
+  });
 
 </script>
 
