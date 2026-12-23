@@ -404,6 +404,17 @@
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s ease;
   }
 
+  .btn-no.micro-locked {
+    min-width: 12px;
+    min-height: 8px;
+    padding: 0 3px;
+    font-size: 0;
+    opacity: 0.65;
+    pointer-events: none;
+    cursor: default;
+    box-shadow: 0 2px 6px rgba(217, 79, 128, 0.25);
+  }
+
   /* Invisible placeholder to keep Yes button centered smoothly when No floats */
   .no-placeholder {
     display: none;
@@ -725,174 +736,210 @@
     box-shadow: none;
   }
 
-  /* Screen 5: Cute Thermal Love Receipt */
-  .receipt-wrapper {
-    width: min(92vw, 390px);
+  /* Screen 5: Romantic Date Keepsake Result Card (NO receipt/barcode/thermal edges) */
+  .keepsake-wrapper {
+    width: min(94vw, 430px);
     max-height: 92dvh;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 12px 4px 18px;
+    padding: 12px 4px 20px;
   }
 
-  .receipt-wrapper::-webkit-scrollbar {
+  .keepsake-wrapper::-webkit-scrollbar {
     display: none;
   }
 
-  .love-receipt {
+  .keepsake-card {
     position: relative;
-    background: linear-gradient(180deg, #fffdfd 0%, #fff6fa 52%, #fffdfd 100%);
-    color: #6b1d3b;
-    padding: 26px 22px 24px;
-    border-radius: 6px;
-    box-shadow: 0 20px 50px rgba(201, 59, 107, 0.28);
-    text-align: left;
-    animation: receiptPrint 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+    padding: 28px 22px 24px;
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 48%),
+      radial-gradient(circle at 88% 85%, rgba(255, 168, 204, 0.48), transparent 55%),
+      linear-gradient(155deg, rgba(255, 248, 251, 0.9) 0%, rgba(255, 224, 237, 0.84) 55%, rgba(255, 242, 247, 0.94) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 22px 55px rgba(214, 69, 121, 0.28),
+      0 0 0 2px rgba(230, 164, 180, 0.45),
+      inset 0 2px 18px rgba(255, 255, 255, 0.9);
+    text-align: center;
+    animation: keepsakeReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  @keyframes receiptPrint {
-    from { opacity: 0; transform: translateY(-26px) scale(0.96); }
+  @keyframes keepsakeReveal {
+    from { opacity: 0; transform: translateY(24px) scale(0.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Scalloped / Zigzag thermal edges */
-  .love-receipt::before,
-  .love-receipt::after {
+  .keepsake-card::before {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    height: 12px;
-    background-size: 16px 12px;
-    background-repeat: repeat-x;
+    top: -30%;
+    left: -120%;
+    width: 65%;
+    height: 160%;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.58) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-22deg);
+    animation: keepsakeShimmer 4.8s ease-in-out infinite;
+    pointer-events: none;
   }
 
-  .love-receipt::before {
-    top: -11px;
-    background-image: linear-gradient(135deg, transparent 50%, #fffdfd 50%), linear-gradient(225deg, transparent 50%, #fffdfd 50%);
+  @keyframes keepsakeShimmer {
+    0%, 35% { left: -120%; }
+    78%, 100% { left: 160%; }
   }
 
-  .love-receipt::after {
-    bottom: -11px;
-    background-image: linear-gradient(45deg, transparent 50%, #fffdfd 50%), linear-gradient(315deg, transparent 50%, #fffdfd 50%);
+  .keepsake-floating-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
   }
 
-  .receipt-header {
-    text-align: center;
-    padding-bottom: 12px;
-    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
+  .keepsake-mini-heart {
+    position: absolute;
+    bottom: -18px;
+    font-size: var(--kh-size, 15px);
+    opacity: 0;
+    animation: keepsakeFloat var(--kh-dur, 5.5s) ease-in-out infinite;
+    animation-delay: var(--kh-delay, 0s);
   }
 
-  .receipt-header h2 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 1px;
+  @keyframes keepsakeFloat {
+    0% { transform: translateY(0) scale(0.75); opacity: 0; }
+    20% { opacity: 0.75; }
+    80% { opacity: 0.65; }
+    100% { transform: translateY(-340px) scale(1.15); opacity: 0; }
+  }
+
+  .keepsake-header {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid rgba(230, 164, 180, 0.45);
+  }
+
+  .keepsake-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(230, 164, 180, 0.75);
     color: var(--rose-deep);
-    margin: 4px 0;
-  }
-
-  .receipt-meta {
     font-family: 'Quicksand', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    color: #b05678;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
   }
 
-  .receipt-stamp {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 4px 12px;
-    border: 2px solid #ff5c96;
-    border-radius: 999px;
-    font-size: 10px;
+  .keepsake-title {
+    font-size: clamp(24px, 6.8vw, 31px);
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #e63975;
-    transform: rotate(-3deg);
-    background: rgba(255, 224, 236, 0.45);
+    line-height: 1.18;
+    background: linear-gradient(135deg, #c93b6b 0%, #ff5c96 55%, #d6859b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
   }
 
-  .receipt-rows {
-    padding: 14px 0;
-    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
+  .keepsake-sub {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #a9476b;
+  }
+
+  .keepsake-rows {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
+    text-align: left;
   }
 
-  .receipt-row {
+  .keepsake-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 14px rgba(224, 92, 140, 0.08);
     font-family: 'Quicksand', sans-serif;
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.42;
   }
 
-  .receipt-label {
+  .keepsake-label {
     font-weight: 700;
-    color: #b54f74;
+    color: var(--rose-deep);
     white-space: nowrap;
   }
 
-  .receipt-value {
+  .keepsake-value {
     font-weight: 700;
     color: #6b1d3b;
     text-align: right;
     word-break: break-word;
   }
 
-  .receipt-total {
+  .keepsake-promise {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 122, 168, 0.16), rgba(255, 255, 255, 0.72));
+    border: 1px dashed rgba(224, 92, 140, 0.5);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--berry);
+    line-height: 1.5;
+  }
+
+  .keepsake-actions {
+    position: relative;
+    z-index: 1;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .keepsake-actions .btn-save {
+    flex: 1 1 100%;
+    height: 48px;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #e0316d 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 10px 24px rgba(255, 71, 133, 0.42);
+  }
+
+  .keepsake-actions .btn-soft,
+  .keepsake-actions .btn-replay-soft {
+    flex: 1 1 calc(50% - 5px);
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .save-status {
+    min-height: 18px;
+    margin-top: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
     font-weight: 700;
     color: var(--rose-deep);
-    border-bottom: 2px dashed rgba(224, 114, 152, 0.55);
-  }
-
-  .receipt-barcode {
-    margin: 14px auto 6px;
-    width: 78%;
-    height: 36px;
-    background: repeating-linear-gradient(
-      90deg,
-      #8a1f47 0 2px,
-      transparent 2px 5px,
-      #c93b6b 5px 8px,
-      transparent 8px 10px,
-      #8a1f47 10px 11px,
-      transparent 11px 15px,
-      #e05888 15px 18px,
-      transparent 18px 21px
-    );
-    border-radius: 3px;
-    opacity: 0.82;
-  }
-
-  .receipt-footer-note {
-    text-align: center;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: #b04b72;
-    line-height: 1.5;
-    margin-top: 8px;
-  }
-
-  .receipt-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  .receipt-actions .btn {
-    flex: 1;
-    height: 44px;
-    font-size: 13px;
   }
 
   /* Confetti & Burst Particles */
@@ -1094,52 +1141,52 @@
         <div class="receipt-header">
           <div class="receipt-meta">♡ SWEET MOMENTS CO. ♡</div>
           <h2>OFFICIAL DATE RECEIPT</h2>
-          <div class="receipt-meta" id="receiptMeta">ORDER #LOVE-001 • JUST NOW</div>
-          <div class="receipt-stamp">RESERVED FOR CRISTY JANE</div>
+  <!-- SCREEN 5: Romantic Date Keepsake Result Card -->
+  <section class="screen" id="screen5" aria-label="Our Date Keepsake">
+    <div class="keepsake-wrapper">
+      <div class="keepsake-card" id="keepsakeCard">
+        <div class="keepsake-floating-hearts" id="keepsakeHearts" aria-hidden="true"></div>
+
+        <div class="keepsake-header">
+          <div class="keepsake-tag">✨ OUR DATE KEEPSAKE ✨</div>
+          <h2 class="keepsake-title">For Cristy Jane 💖</h2>
+          <p class="keepsake-sub" id="keepsakeStamp">Dan &amp; Cristy Jane • Reserved With Love</p>
         </div>
 
-        <div class="receipt-rows">
-          <div class="receipt-row">
-            <span class="receipt-label">WITH:</span>
-            <span class="receipt-value">Dan &amp; Cristy Jane</span>
+        <div class="keepsake-rows">
+          <div class="keepsake-row">
+            <span class="keepsake-label">💌 Date Type</span>
+            <span class="keepsake-value" id="rDateType">-</span>
           </div>
-          <div class="receipt-row">
-            <span class="receipt-label">DATE TYPE:</span>
-            <span class="receipt-value" id="rDateType">-</span>
+          <div class="keepsake-row">
+            <span class="keepsake-label">📅 When</span>
+            <span class="keepsake-value" id="rDateTime">-</span>
           </div>
-          <div class="receipt-row">
-            <span class="receipt-label">DATE &amp; TIME:</span>
-            <span class="receipt-value" id="rDateTime">-</span>
+          <div class="keepsake-row">
+            <span class="keepsake-label">✨ Vibe</span>
+            <span class="keepsake-value" id="rVibe">-</span>
           </div>
-          <div class="receipt-row">
-            <span class="receipt-label">VIBE:</span>
-            <span class="receipt-value" id="rVibe">-</span>
+          <div class="keepsake-row">
+            <span class="keepsake-label">🍓 Cravings</span>
+            <span class="keepsake-value" id="rCravings">-</span>
           </div>
-          <div class="receipt-row">
-            <span class="receipt-label">CRAVINGS:</span>
-            <span class="receipt-value" id="rCravings">-</span>
-          </div>
-          <div class="receipt-row">
-            <span class="receipt-label">NOTE:</span>
-            <span class="receipt-value" id="rNote">Just being with you 💕</span>
+          <div class="keepsake-row">
+            <span class="keepsake-label">💕 Sweet Note</span>
+            <span class="keepsake-value" id="rNote">Just being with you 💕</span>
           </div>
         </div>
 
-        <div class="receipt-total">
-          <span>TOTAL</span>
-          <span>100% Love &amp; Happiness (FREE)</span>
+        <div class="keepsake-promise">
+          100% Love, Sweet Moments &amp; Unforgettable Memories 🌷<br>
+          Can’t wait to make this day real with you, mahal.
         </div>
 
-        <div class="receipt-barcode" aria-hidden="true"></div>
-        <div class="receipt-footer-note">
-          📸 Save or screenshot this receipt and send it to Dan! 💕<br>
-          Thank you for saying yes, Cristy Jane ✨
-        </div>
-
-        <div class="receipt-actions">
+        <div class="keepsake-actions">
+          <button type="button" class="btn btn-save" id="saveKeepsakeBtn">Save Result 💖</button>
           <button type="button" class="btn btn-soft" id="editChoicesBtn">Edit Choices</button>
-          <button type="button" class="btn btn-next" id="replayBtn">Replay ↺</button>
+          <button type="button" class="btn btn-soft btn-replay-soft" id="replayBtn">Replay ↺</button>
         </div>
+        <div class="save-status" id="saveStatus" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -1297,14 +1344,36 @@
   //   3 ultra-fast dodges on touchstart / pointerdown / mouseenter / click / hold
   //   right after 3rd dodge, returns smoothly to its original spot beside "Yes"
   // Shrink phase:
-  //   each tap shrinks: 0.78 -> 0.56 -> 0.36 -> 0.18 -> 0 (hidden & unclickable)
-  const SHRINK_STEPS = [0.78, 0.56, 0.36, 0.18, 0];
-  let noPhase = "text";       // "text" | "dodge" | "shrink" | "gone"
+  //   each tap shrinks: 0.78 -> 0.56 -> 0.36 -> 0.16 (tiny still-visible micro button, locked & unclickable)
+  const SHRINK_STEPS = [0.78, 0.56, 0.36, 0.16];
+  const MICRO_LOCK_SCALE = 0.16;
+  let noPhase = "text";       // "text" | "dodge" | "shrink" | "locked"
   let textStep = 0;           // 0..4
   let dodgeCount = 0;         // 0..3
   let shrinkStep = 0;         // 0..SHRINK_STEPS.length
   let yesScale = 1;
   let lastDodgeTime = 0;
+
+  function lockNoMicroButton() {
+    noPhase = "locked";
+    noBtn.classList.add("shrinking", "micro-locked");
+    noBtn.style.display = "inline-flex";
+    noBtn.style.transform = `scale(${MICRO_LOCK_SCALE})`;
+    noBtn.style.opacity = "0.65";
+    noBtn.style.pointerEvents = "none";
+    noBtn.disabled = true;
+    noBtn.setAttribute("aria-disabled", "true");
+    hintPill.textContent = "Ang liit na oh... Yes na lang po 🥰💖";
+  }
+
+  function blockLockedNoEvent(e) {
+    if (noPhase === "locked") {
+      if (e && e.cancelable) e.preventDefault();
+      if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+      return true;
+    }
+    return false;
+  }
 
   function growYesButton() {
     yesScale = Math.min(1.36, +(yesScale + 0.045).toFixed(3));
@@ -1379,18 +1448,25 @@
 
   // React in milliseconds for dodge phase (touch, pointer, mouse hover/hold)
   noBtn.addEventListener("pointerdown", (e) => {
+    if (blockLockedNoEvent(e)) return;
     if (noPhase === "dodge") {
       triggerFastDodge(e);
     }
   }, { passive: false });
 
+  noBtn.addEventListener("mousedown", (e) => {
+    if (blockLockedNoEvent(e)) return;
+  });
+
   noBtn.addEventListener("touchstart", (e) => {
+    if (blockLockedNoEvent(e)) return;
     if (noPhase === "dodge") {
       triggerFastDodge(e);
     }
   }, { passive: false });
 
   noBtn.addEventListener("mouseenter", (e) => {
+    if (noPhase === "locked") return;
     if (noPhase === "dodge") {
       triggerFastDodge(e);
     }
@@ -1398,6 +1474,7 @@
 
   // Main click handler for text & shrink phases
   noBtn.addEventListener("click", (e) => {
+    if (blockLockedNoEvent(e)) return;
     if (noPhase === "dodge") {
       triggerFastDodge(e);
       return;
@@ -1427,21 +1504,15 @@
     if (noPhase === "shrink") {
       growYesButton();
       noBtn.classList.add("shrinking");
-      const scale = SHRINK_STEPS[shrinkStep] ?? 0;
+      const scale = SHRINK_STEPS[shrinkStep] ?? MICRO_LOCK_SCALE;
       shrinkStep += 1;
 
-      if (scale <= 0) {
-        noBtn.style.transform = "scale(0)";
-        noBtn.style.opacity = "0";
-        noBtn.style.pointerEvents = "none";
-        noPhase = "gone";
-        hintPill.textContent = "Wala nang No... Yes na lang! 🥰💖";
-        setTimeout(() => {
-          noBtn.style.display = "none";
-        }, 280);
+      if (shrinkStep >= SHRINK_STEPS.length || scale <= MICRO_LOCK_SCALE) {
+        noBtn.style.transform = `scale(${MICRO_LOCK_SCALE})`;
+        lockNoMicroButton();
       } else {
         noBtn.style.transform = `scale(${scale})`;
-        noBtn.style.opacity = String(Math.max(0.28, scale));
+        noBtn.style.opacity = String(Math.max(0.56, +(0.88 - shrinkStep * 0.08).toFixed(2)));
         hintPill.textContent = "Lumiit nang lumiit 😆";
       }
     }
@@ -1616,10 +1687,9 @@
 
   function renderReceipt() {
     dateAnswers.note = noteInput.value.trim();
-    const orderNum = "LOVE-" + String(Math.floor(100 + Math.random() * 900));
     const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-    document.getElementById("receiptMeta").textContent = `ORDER #${orderNum} • ${timeStr}`;
+    document.getElementById("keepsakeStamp").textContent = `Dan & Cristy Jane • ${timeStr}`;
     document.getElementById("rDateType").textContent = dateAnswers.dateType || "Coffee Date ☕";
     document.getElementById("rDateTime").textContent = `${dateAnswers.month} ${dateAnswers.day} • ${dateAnswers.timeOfDay}`;
     document.getElementById("rVibe").textContent = dateAnswers.vibe || "Cozy & Comfy 🧸";
@@ -1627,7 +1697,183 @@
       ? dateAnswers.cravings.join(", ")
       : "Surprise me! 🎁";
     document.getElementById("rNote").textContent = dateAnswers.note || "Just being with you 💕";
+    document.getElementById("saveStatus").textContent = "";
+
+    const khLayer = document.getElementById("keepsakeHearts");
+    if (khLayer && khLayer.children.length === 0) {
+      const miniHearts = ["💖", "💕", "✨", "🩷", "🌸"];
+      for (let i = 0; i < 10; i++) {
+        const h = document.createElement("span");
+        h.className = "keepsake-mini-heart";
+        h.textContent = miniHearts[i % miniHearts.length];
+        h.style.left = (6 + Math.random() * 88) + "%";
+        h.style.setProperty("--kh-size", (13 + Math.random() * 9).toFixed(0) + "px");
+        h.style.setProperty("--kh-dur", (4.5 + Math.random() * 3.5).toFixed(1) + "s");
+        h.style.setProperty("--kh-delay", (-Math.random() * 5).toFixed(1) + "s");
+        khLayer.appendChild(h);
+      }
+    }
   }
+
+  // --- AUTOMATIC HIGH-RES PNG DOWNLOAD OF KEEPSAKE RESULT ---
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = String(text || "").split(" ");
+    const lines = [];
+    let current = "";
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (ctx.measureText(candidate).width <= maxWidth || !current) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function downloadKeepsakePng() {
+    const statusEl = document.getElementById("saveStatus");
+    const saveBtn = document.getElementById("saveKeepsakeBtn");
+    try {
+      const scale = 2;
+      const width = 900;
+      const height = 1220;
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // Dreamy pastel pink background
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, "#fff2f7");
+      bgGrad.addColorStop(0.5, "#ffd8e8");
+      bgGrad.addColorStop(1, "#fff0f6");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Soft glowing bokeh circles
+      const orbs = [
+        { x: 160, y: 180, r: 190, c: "rgba(255,255,255,0.65)" },
+        { x: 760, y: 310, r: 220, c: "rgba(255,158,198,0.34)" },
+        { x: 470, y: 1080, r: 250, c: "rgba(255,182,213,0.42)" }
+      ];
+      orbs.forEach((o) => {
+        const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+        g.addColorStop(0, o.c);
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Rounded keepsake card
+      const padX = 64;
+      const cardY = 72;
+      const cardW = width - padX * 2;
+      const cardH = height - cardY * 2;
+      const radius = 48;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(cardY - 8, cardY, cardW, cardH, radius);
+      ctx.fillStyle = "rgba(255, 252, 254, 0.92)";
+      ctx.shadowColor = "rgba(214, 69, 121, 0.22)";
+      ctx.shadowBlur = 40;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#e6a4b4";
+      ctx.stroke();
+      ctx.restore();
+
+      // Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#c93b6b";
+      ctx.font = "700 24px 'Quicksand', sans-serif";
+      ctx.fillText("✨ OUR DATE KEEPSAKE ✨", width / 2, 152);
+
+      ctx.fillStyle = "#b82d62";
+      ctx.font = "700 58px 'Fredoka', sans-serif";
+      ctx.fillText("For Cristy Jane 💖", width / 2, 224);
+
+      const stampText = document.getElementById("keepsakeStamp").textContent;
+      ctx.fillStyle = "#a9476b";
+      ctx.font = "700 22px 'Quicksand', sans-serif";
+      ctx.fillText(stampText, width / 2, 270);
+
+      // Summary rows
+      const items = [
+        ["💌 Date Type", document.getElementById("rDateType").textContent],
+        ["📅 When", document.getElementById("rDateTime").textContent],
+        ["✨ Vibe", document.getElementById("rVibe").textContent],
+        ["🍓 Cravings", document.getElementById("rCravings").textContent],
+        ["💕 Sweet Note", document.getElementById("rNote").textContent]
+      ];
+
+      let yCursor = 325;
+      items.forEach(([label, value]) => {
+        ctx.font = "700 24px 'Quicksand', sans-serif";
+        const wrapped = wrapCanvasText(ctx, value, 410);
+        const boxH = Math.max(88, 36 + wrapped.length * 34);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(112, yCursor, width - 224, boxH, 26);
+        ctx.fillStyle = "#fff5f9";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(230, 164, 180, 0.55)";
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#c93b6b";
+        ctx.font = "700 24px 'Quicksand', sans-serif";
+        ctx.fillText(label, 142, yCursor + 48);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#6b1d3b";
+        wrapped.forEach((line, i) => {
+          ctx.fillText(line, width - 142, yCursor + 48 + i * 33);
+        });
+
+        yCursor += boxH + 18;
+      });
+
+      // Romantic footer note
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8a1f47";
+      ctx.font = "700 24px 'Quicksand', sans-serif";
+      ctx.fillText("100% Love, Sweet Moments & Memories 🌷", width / 2, height - 155);
+      ctx.fillStyle = "#b84b74";
+      ctx.font = "700 20px 'Quicksand', sans-serif";
+      ctx.fillText("Can’t wait to make this day real with you, mahal.", width / 2, height - 116);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      const safeDay = `${dateAnswers.month || "Date"}-${dateAnswers.day || "Day"}`.replace(/\s+/g, "-");
+      link.download = `Cristy-Jane-Date-Keepsake-${safeDay}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      spawnHeartBurst(18);
+      if (statusEl) statusEl.textContent = "Saved as PNG! Check your downloads 💖";
+      if (saveBtn) {
+        const prev = saveBtn.textContent;
+        saveBtn.textContent = "Saved! 💖";
+        setTimeout(() => { saveBtn.textContent = prev; }, 1800);
+      }
+    } catch (_) {
+      if (statusEl) statusEl.textContent = "Couldn't auto-download here — try screenshot 💕";
+    }
+  }
+
+  document.getElementById("saveKeepsakeBtn").addEventListener("click", downloadKeepsakePng);
 
   prevStepBtn.addEventListener("click", () => {
     if (currentStep > 0) {
@@ -1673,7 +1919,9 @@
     yesScale = 1;
     yesBtn.style.setProperty("--yes-scale", 1);
     noBtn.textContent = "No";
-    noBtn.classList.remove("dodging", "returning", "shrinking");
+    noBtn.classList.remove("dodging", "returning", "shrinking", "micro-locked");
+    noBtn.disabled = false;
+    noBtn.removeAttribute("aria-disabled");
     noBtn.style.display = "";
     noBtn.style.opacity = "1";
     noBtn.style.transform = "";
