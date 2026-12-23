@@ -1304,12 +1304,24 @@
         </div>
 
         <div class="keepsake-actions">
-          <button type="button" class="btn btn-save" id="saveKeepsakeBtn">Save PNG Again 💖</button>
-          <button type="button" class="btn btn-soft" id="editChoicesBtn">Edit Choices</button>
+          <button type="button" class="btn btn-save" id="saveKeepsakeBtn">Save 💖</button>
+          <button type="button" class="btn btn-soft" id="editChoicesBtn">Return</button>
           <button type="button" class="btn btn-soft btn-replay-soft" id="replayBtn">Replay ↺</button>
         </div>
         <div class="save-status" id="saveStatus" aria-live="polite"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: Official Date Confirmed -->
+  <section class="screen" id="screen6" aria-label="Official Date Confirmed">
+    <div class="card">
+      <div class="cute-badge">SWEET MOMENTS CO.</div>
+      <div class="hero-emoji" aria-hidden="true">☺️</div>
+      <h2 class="celebrate-title">Sweet Moments Co. — Official Date Confirmed ☺️</h2>
+      <p class="celebrate-sub">Your PNG keepsake is ready, Cristy Jane.<br>See you on our date 💕✨</p>
+      <button type="button" class="btn btn-enter" id="doneCloseBtn">Done</button>
+      <div class="save-status" id="closeStatus" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1381,6 +1393,7 @@
   const screen3 = document.getElementById("screen3");
   const screen4 = document.getElementById("screen4");
   const screen5 = document.getElementById("screen5");
+  const screen6 = document.getElementById("screen6");
   const flashOverlay = document.getElementById("flashOverlay");
   const enterBtn = document.getElementById("enterBtn");
   const yesBtn = document.getElementById("yesBtn");
@@ -1832,7 +1845,7 @@
     });
     prevStepBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
     nextStepBtn.textContent = currentStep === stepPanes.length - 1
-      ? "Generate Our Date Keepsake 💖"
+      ? "Next 💕"
       : "Next 💕";
     updateNextButtonState();
   }
@@ -1889,17 +1902,17 @@
     const statusEl = document.getElementById("saveStatus");
     const saveBtn = document.getElementById("saveKeepsakeBtn");
     const isMobileBrowser = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(navigator.userAgent || "");
-
-    const openMobileSheet = (dataUrl, blobUrl, filename) => {
-      const sheet = document.getElementById("mobileSaveSheet");
-      const img = document.getElementById("mobileSaveImg");
-      const link = document.getElementById("mobileSaveLink");
-      if (img) img.src = dataUrl;
-      if (link) {
-        link.href = blobUrl || dataUrl;
-        link.download = filename;
+  function downloadKeepsakePng(onComplete) {
+    const statusEl = document.getElementById("saveStatus");
+    const saveBtn = document.getElementById("saveKeepsakeBtn");
+    const isMobileBrowser = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(navigator.userAgent || "");
+    let completed = false;
+    const finish = () => {
+      if (completed) return;
+      completed = true;
+      if (typeof onComplete === "function") {
+        setTimeout(onComplete, 420);
       }
-      if (sheet) sheet.classList.add("open");
     };
 
     try {
@@ -2028,7 +2041,7 @@
           if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
         };
 
-        // 1. Standard anchor download (works reliably on PC & many Android browsers)
+        // 1. Direct anchor download first (PC & supported Android browsers)
         let anchorTriggered = false;
         try {
           const link = document.createElement("a");
@@ -2041,8 +2054,16 @@
           anchorTriggered = true;
         } catch (_) {}
 
-        // 2. On mobile browsers, also offer Web Share PNG file or in-page preview sheet
-        if (isMobileBrowser && blob && typeof File !== "undefined" && navigator.share && (!navigator.canShare || navigator.canShare({ files: [new File([blob], filename, { type: "image/png" })] }))) {
+        // 2. On mobile, try Web Share PNG file if supported; otherwise open preview sheet fallback
+        const canShareFile = Boolean(
+          isMobileBrowser &&
+          blob &&
+          typeof File !== "undefined" &&
+          navigator.share &&
+          (!navigator.canShare || navigator.canShare({ files: [new File([blob], filename, { type: "image/png" })] }))
+        );
+
+        if (canShareFile) {
           const file = new File([blob], filename, { type: "image/png" });
           navigator.share({
             files: [file],
@@ -2051,10 +2072,12 @@
           }).then(() => {
             revokeLater();
             if (statusEl) statusEl.textContent = "Shared / saved PNG! 💖";
+            finish();
           }).catch(() => {
             openMobileSheet(dataUrl, blobUrl, filename);
             revokeLater();
-            if (statusEl) statusEl.textContent = "Long-press the image in the preview sheet to save PNG. 💖";
+            if (statusEl) statusEl.textContent = "Long-press the image in the sheet to save PNG. 💖";
+            finish();
           });
         } else if (isMobileBrowser) {
           openMobileSheet(dataUrl, blobUrl, filename);
@@ -2064,9 +2087,11 @@
               ? "If it didn't auto-save, long-press the image in the sheet to save PNG. 💖"
               : "Long-press the image in the sheet to save PNG. 💖";
           }
+          finish();
         } else {
           revokeLater();
           if (statusEl) statusEl.textContent = "PNG downloaded! Check your downloads folder. 💖";
+          finish();
         }
       }, "image/png");
 
@@ -2077,11 +2102,39 @@
         setTimeout(() => { saveBtn.textContent = prev; }, 1800);
       }
     } catch (_) {
-      if (statusEl) statusEl.textContent = "Auto-download blocked on this browser — tap Save PNG Again or take a screenshot 💕";
+      if (statusEl) statusEl.textContent = "Auto-download blocked on this browser — tap Save again or take a screenshot 💕";
+      finish();
     }
   }
 
-  document.getElementById("saveKeepsakeBtn").addEventListener("click", downloadKeepsakePng);
+  function goToConfirmedScreen() {
+    flashOverlay.classList.add("active");
+    startConfettiRain();
+    setTimeout(() => {
+      screen5.classList.remove("active");
+      screen6.classList.add("active");
+    }, 240);
+    setTimeout(() => {
+      flashOverlay.classList.remove("active");
+    }, 440);
+  }
+
+  document.getElementById("saveKeepsakeBtn").addEventListener("click", () => {
+    downloadKeepsakePng(goToConfirmedScreen);
+  });
+
+  document.getElementById("doneCloseBtn").addEventListener("click", () => {
+    const closeStatus = document.getElementById("closeStatus");
+    try {
+      window.open("", "_self");
+      window.close();
+    } catch (_) {}
+    setTimeout(() => {
+      if (!window.closed && closeStatus) {
+        closeStatus.textContent = "Your browser blocked auto-close — you can safely close this tab now 💖";
+      }
+    }, 260);
+  });
   document.getElementById("closeMobileSaveBtn").addEventListener("click", () => {
     document.getElementById("mobileSaveSheet").classList.remove("open");
   });
@@ -2102,7 +2155,6 @@
       flashOverlay.classList.add("active");
       spawnHeartBurst(22);
       if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
-      downloadKeepsakePng();
       setTimeout(() => {
         screen4.classList.remove("active");
         screen5.classList.add("active");
@@ -2116,7 +2168,7 @@
   // --- RECEIPT BUTTONS ---
   document.getElementById("editChoicesBtn").addEventListener("click", () => {
     if (autoDownloadTimer) clearTimeout(autoDownloadTimer);
-    currentStep = 0;
+    currentStep = stepPanes.length - 1;
     screen5.classList.remove("active");
     screen4.classList.add("active");
     updatePlannerStepUI();
@@ -2162,6 +2214,7 @@
 
     flashOverlay.classList.add("active");
     setTimeout(() => {
+      screen6.classList.remove("active");
       screen5.classList.remove("active");
       screen4.classList.remove("active");
       screen3.classList.remove("active");
