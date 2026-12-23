@@ -272,6 +272,60 @@
 
 
 
+  /* Laughing food toast */
+
+  .food-toast {
+
+    position: fixed;
+
+    left: 50%;
+
+    top: 18%;
+
+    transform: translate(-50%, -12px) scale(0.95);
+
+    z-index: 95;
+
+    padding: 12px 20px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 2px solid #ff8ab4;
+
+    box-shadow: 0 14px 30px rgba(201, 59, 107, 0.28);
+
+    color: var(--rose-deep);
+
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+
+    font-size: clamp(14px, 4vw, 17px);
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+  }
+
+
+
+  .food-toast.show {
+
+    opacity: 1;
+
+    transform: translate(-50%, 0) scale(1);
+
+  }
+
+
+
   .screen {
 
     position: fixed;
@@ -1934,9 +1988,9 @@
 
     background:
 
-      radial-gradient(circle at 50% 55%, rgba(255, 240, 246, 0.12) 0%, rgba(255, 117, 159, 0.34) 68%, rgba(115, 18, 56, 0.68) 100%),
+      radial-gradient(circle at 50% 55%, rgba(255, 240, 246, 0.1) 0%, rgba(255, 117, 159, 0.28) 70%, rgba(115, 18, 56, 0.56) 100%),
 
-      linear-gradient(180deg, rgba(255, 182, 213, 0.2) 0%, rgba(255, 105, 155, 0.14) 48%, rgba(92, 10, 44, 0.76) 100%);
+      linear-gradient(180deg, rgba(255, 182, 213, 0.14) 0%, rgba(255, 105, 155, 0.08) 56%, rgba(92, 10, 44, 0.58) 100%);
 
     pointer-events: none;
 
@@ -2002,23 +2056,25 @@
 
     align-self: flex-end;
 
-    width: min(92vw, 430px);
+    width: auto;
 
-    margin-bottom: 34px;
+    max-width: 84vw;
 
-    padding: 20px 22px 22px;
+    margin-bottom: 18px;
 
-    border-radius: 28px;
+    padding: 9px 16px 10px;
 
-    background: rgba(255, 224, 237, 0.28);
+    border-radius: 18px;
 
-    backdrop-filter: blur(14px);
+    background: rgba(255, 224, 237, 0.22);
 
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(8px);
 
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter: blur(8px);
 
-    box-shadow: 0 18px 42px rgba(95, 14, 46, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow: 0 8px 20px rgba(95, 14, 46, 0.28);
 
     text-align: center;
 
@@ -2028,7 +2084,7 @@
 
     align-items: center;
 
-    gap: 14px;
+    gap: 6px;
 
   }
 
@@ -2038,9 +2094,9 @@
 
     font-family: 'Pacifico', 'Fredoka', cursive;
 
-    font-size: clamp(30px, 8.8vw, 42px);
+    font-size: clamp(19px, 5.4vw, 25px);
 
-    line-height: 1.25;
+    line-height: 1.2;
 
     background: linear-gradient(90deg, #ffffff 0%, #ffd6e8 35%, #ff85b3 65%, #ffffff 100%);
 
@@ -2052,7 +2108,7 @@
 
     color: transparent;
 
-    filter: drop-shadow(0 4px 16px rgba(138, 31, 71, 0.85));
+    filter: drop-shadow(0 2px 8px rgba(138, 31, 71, 0.82));
 
     animation: loveShimmer 3.2s linear infinite, loveFloatGlow 2.4s ease-in-out infinite alternate;
 
@@ -2072,7 +2128,7 @@
 
     from { transform: translateY(0) scale(0.98); }
 
-    to { transform: translateY(-5px) scale(1.03); }
+    to { transform: translateY(-3px) scale(1.02); }
 
   }
 
@@ -2080,21 +2136,21 @@
 
   .photo-close-btn {
 
-    min-width: 148px;
+    min-width: 92px;
 
-    height: 44px;
+    height: 30px;
 
-    padding: 0 26px;
+    padding: 0 14px;
 
-    font-size: 15px;
+    font-size: 12px;
 
     color: #fff;
 
     background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #d92b68 100%);
 
-    border: 2px solid #fff;
+    border: 1.5px solid #fff;
 
-    box-shadow: 0 10px 24px rgba(95, 14, 46, 0.35);
+    box-shadow: 0 5px 14px rgba(95, 14, 46, 0.3);
 
   }
 
@@ -2102,17 +2158,17 @@
 
   .finale-close-note {
 
-    min-height: 16px;
+    min-height: 0;
 
     font-family: 'Quicksand', sans-serif;
 
-    font-size: 12px;
+    font-size: 10.5px;
 
     font-weight: 700;
 
     color: #fff6fa;
 
-    text-shadow: 0 2px 8px rgba(95, 14, 46, 0.7);
+    text-shadow: 0 2px 6px rgba(95, 14, 46, 0.75);
 
   }
 
@@ -2212,7 +2268,7 @@
 
 
 
-  <!-- Silent Auto-Looping Background Music (no on-screen control) -->
+  <!-- Auto-Looping Background Music (no on-screen control) -->
 
   <audio id="bgMusic" src="song.mp3" loop autoplay preload="auto" playsinline></audio>
 
@@ -2221,6 +2277,8 @@
   <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
 
   <div id="flashOverlay" aria-hidden="true"></div>
+
+  <div class="food-toast" id="foodToast" aria-live="polite">wow daming foods na gusto ha 😂</div>
 
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
@@ -2780,6 +2838,8 @@
 
   const flashOverlay = document.getElementById("flashOverlay");
 
+  const foodToast = document.getElementById("foodToast");
+
   const enterBtn = document.getElementById("enterBtn");
 
   const yesBtn = document.getElementById("yesBtn");
@@ -2798,6 +2858,8 @@
 
   const bgMusic = document.getElementById("bgMusic");
 
+  let musicRetryTimer = null;
+
 
 
   function attemptAutoPlayMusic() {
@@ -2806,13 +2868,23 @@
 
     bgMusic.loop = true;
 
-    bgMusic.volume = 0.8;
+    bgMusic.volume = 0.85;
 
     const p = bgMusic.play();
 
-    if (p && typeof p.catch === "function") {
+    if (p && typeof p.then === "function") {
 
-      p.catch(() => {});
+      p.then(() => {
+
+        if (musicRetryTimer) {
+
+          clearInterval(musicRetryTimer);
+
+          musicRetryTimer = null;
+
+        }
+
+      }).catch(() => {});
 
     }
 
@@ -2822,11 +2894,57 @@
 
   attemptAutoPlayMusic();
 
+  window.addEventListener("DOMContentLoaded", attemptAutoPlayMusic);
+
   window.addEventListener("load", attemptAutoPlayMusic, { once: true });
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) attemptAutoPlayMusic();
+
+  });
 
   document.addEventListener("pointerdown", attemptAutoPlayMusic, { passive: true });
 
   document.addEventListener("touchstart", attemptAutoPlayMusic, { passive: true });
+
+
+
+  musicRetryTimer = setInterval(() => {
+
+    if (bgMusic && bgMusic.paused) {
+
+      attemptAutoPlayMusic();
+
+    } else if (bgMusic && !bgMusic.paused && musicRetryTimer) {
+
+      clearInterval(musicRetryTimer);
+
+      musicRetryTimer = null;
+
+    }
+
+  }, 1500);
+
+
+
+  let foodToastTimer = null;
+
+  function showFoodToast() {
+
+    if (!foodToast) return;
+
+    if (foodToastTimer) clearTimeout(foodToastTimer);
+
+    foodToast.classList.add("show");
+
+    foodToastTimer = setTimeout(() => {
+
+      foodToast.classList.remove("show");
+
+    }, 2200);
+
+  }
 
 
 
@@ -3879,6 +3997,12 @@
   nextStepBtn.addEventListener("click", () => {
 
     if (currentStep < stepPanes.length - 1) {
+
+      if (currentStep === 3 && dateAnswers.cravings.length > 3) {
+
+        showFoodToast();
+
+      }
 
       currentStep += 1;
 
