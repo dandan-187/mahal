@@ -972,6 +972,98 @@
     color: var(--rose-deep);
   }
 
+  /* Mobile Save Preview Sheet (fallback for iOS Safari / in-app webviews) */
+  .mobile-save-sheet {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(65, 14, 36, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .mobile-save-sheet.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-save-box {
+    width: min(92vw, 390px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 20px 18px 18px;
+    border-radius: 28px;
+    background: linear-gradient(155deg, #fff8fb 0%, #ffe3ef 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 24px 60px rgba(173, 35, 86, 0.36);
+    text-align: center;
+  }
+
+  .mobile-save-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    margin-bottom: 4px;
+  }
+
+  .mobile-save-hint {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--berry);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .mobile-save-img {
+    width: 100%;
+    max-height: 54dvh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 2px solid rgba(230, 164, 180, 0.7);
+    background: #fff4f8;
+    box-shadow: 0 10px 24px rgba(214, 69, 121, 0.2);
+    -webkit-touch-callout: default;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+
+  .mobile-save-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mobile-save-actions .btn {
+    flex: 1;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .mobile-save-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 44px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff4785 60%, #e0316d 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 8px 18px rgba(255, 71, 133, 0.35);
+  }
+
   /* Confetti & Burst Particles */
   .burst-layer {
     position: fixed;
@@ -1220,6 +1312,19 @@
       </div>
     </div>
   </section>
+
+  <!-- Mobile Save Preview Sheet -->
+  <div class="mobile-save-sheet" id="mobileSaveSheet" role="dialog" aria-modal="true" aria-labelledby="mobileSaveTitle">
+    <div class="mobile-save-box">
+      <div class="mobile-save-title" id="mobileSaveTitle">Save Date Keepsake 💖</div>
+      <p class="mobile-save-hint">Long-press / hold the image to Save to Photos, or tap Open/Download PNG.</p>
+      <img id="mobileSaveImg" class="mobile-save-img" alt="Cristy Jane Date Keepsake PNG">
+      <div class="mobile-save-actions">
+        <a id="mobileSaveLink" class="mobile-save-link" download="Cristy-Jane-Date-Keepsake.png">Open / Save PNG</a>
+        <button type="button" class="btn btn-soft" id="closeMobileSaveBtn">Done</button>
+      </div>
+    </div>
+  </div>
 
 <script>
   // --- AMBIENT BACKGROUND GENERATOR ---
@@ -1783,6 +1888,20 @@
   function downloadKeepsakePng() {
     const statusEl = document.getElementById("saveStatus");
     const saveBtn = document.getElementById("saveKeepsakeBtn");
+    const isMobileBrowser = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(navigator.userAgent || "");
+
+    const openMobileSheet = (dataUrl, blobUrl, filename) => {
+      const sheet = document.getElementById("mobileSaveSheet");
+      const img = document.getElementById("mobileSaveImg");
+      const link = document.getElementById("mobileSaveLink");
+      if (img) img.src = dataUrl;
+      if (link) {
+        link.href = blobUrl || dataUrl;
+        link.download = filename;
+      }
+      if (sheet) sheet.classList.add("open");
+    };
+
     try {
       const scale = 2;
       const width = 900;
@@ -1899,19 +2018,59 @@
       ctx.font = "700 20px 'Quicksand', sans-serif";
       ctx.fillText("Can’t wait to make this day real with you, mahal.", width / 2, height - 116);
 
-      const dataUrl = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
       const safeDay = `${dateAnswers.month || "Date"}-${dateAnswers.day || "Day"}`.replace(/\s+/g, "-");
-      link.download = `Cristy-Jane-Date-Keepsake-${safeDay}.png`;
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const filename = `Cristy-Jane-Date-Keepsake-${safeDay}.png`;
+      const dataUrl = canvas.toDataURL("image/png");
+
+      canvas.toBlob((blob) => {
+        const blobUrl = blob ? URL.createObjectURL(blob) : "";
+        const revokeLater = () => {
+          if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        };
+
+        // 1. Standard anchor download (works reliably on PC & many Android browsers)
+        let anchorTriggered = false;
+        try {
+          const link = document.createElement("a");
+          link.download = filename;
+          link.href = blobUrl || dataUrl;
+          link.rel = "noopener";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          anchorTriggered = true;
+        } catch (_) {}
+
+        // 2. On mobile browsers, also offer Web Share PNG file or in-page preview sheet
+        if (isMobileBrowser && blob && typeof File !== "undefined" && navigator.share && (!navigator.canShare || navigator.canShare({ files: [new File([blob], filename, { type: "image/png" })] }))) {
+          const file = new File([blob], filename, { type: "image/png" });
+          navigator.share({
+            files: [file],
+            title: "For Cristy Jane 💖",
+            text: "Our Date Keepsake"
+          }).then(() => {
+            revokeLater();
+            if (statusEl) statusEl.textContent = "Shared / saved PNG! 💖";
+          }).catch(() => {
+            openMobileSheet(dataUrl, blobUrl, filename);
+            revokeLater();
+            if (statusEl) statusEl.textContent = "Long-press the image in the preview sheet to save PNG. 💖";
+          });
+        } else if (isMobileBrowser) {
+          openMobileSheet(dataUrl, blobUrl, filename);
+          revokeLater();
+          if (statusEl) {
+            statusEl.textContent = anchorTriggered
+              ? "If it didn't auto-save, long-press the image in the sheet to save PNG. 💖"
+              : "Long-press the image in the sheet to save PNG. 💖";
+          }
+        } else {
+          revokeLater();
+          if (statusEl) statusEl.textContent = "PNG downloaded! Check your downloads folder. 💖";
+        }
+      }, "image/png");
 
       spawnHeartBurst(18);
-      if (statusEl) {
-        statusEl.textContent = "PNG downloaded! Check your downloads (if mobile blocks auto-download, tap Save PNG Again). 💖";
-      }
       if (saveBtn) {
         const prev = saveBtn.textContent;
         saveBtn.textContent = "Saved! 💖";
@@ -1923,11 +2082,12 @@
   }
 
   document.getElementById("saveKeepsakeBtn").addEventListener("click", downloadKeepsakePng);
-
-  prevStepBtn.addEventListener("click", () => {
-    if (currentStep > 0) {
-      currentStep -= 1;
-      updatePlannerStepUI();
+  document.getElementById("closeMobileSaveBtn").addEventListener("click", () => {
+    document.getElementById("mobileSaveSheet").classList.remove("open");
+  });
+  document.getElementById("mobileSaveSheet").addEventListener("click", (e) => {
+    if (e.target.id === "mobileSaveSheet") {
+      e.currentTarget.classList.remove("open");
     }
   });
 
